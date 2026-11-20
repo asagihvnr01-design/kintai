@@ -194,6 +194,22 @@ select.fi{appearance:none;cursor:pointer}
 .fuel-hist .fh span:last-child{font-family:var(--mo);color:var(--dim);white-space:nowrap}
 html[data-theme="light"] .fuel-tile,html[data-theme="light"] .fuel-bar{background:rgba(0,0,0,.06)}
 @media(prefers-color-scheme:light){html:not([data-theme="dark"]) .fuel-tile,html:not([data-theme="dark"]) .fuel-bar{background:rgba(0,0,0,.06)}}
+/* alc44: 自家用車の書類（任意保険・車検）カード */
+.vd-row{border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.7;border:1px solid var(--bd);background:var(--sf2)}
+.vd-row.ok{border-color:rgba(61,214,140,.35)}
+.vd-row.warn{background:rgba(247,211,79,.08);border-color:var(--yw)}
+.vd-row.ng{background:rgba(247,95,95,.08);border-color:var(--rd)}
+.vd-row.pend{background:rgba(79,142,247,.08);border-color:var(--ac)}
+.vd-t{font-size:13px;font-weight:700;line-height:1.5}
+.vd-row.warn .vd-t{color:var(--yw)}.vd-row.ng .vd-t{color:var(--rd)}.vd-row.pend .vd-t{color:var(--ac)}.vd-row.ok .vd-t{color:var(--gn)}
+.vd-s{margin-top:3px;color:var(--tx)}
+.vd-dim{color:var(--dim);font-weight:400}
+.vd-doc{margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25);border:1px dashed var(--ac);color:var(--tx)}
+.vd-rej{margin-bottom:6px;padding:7px 10px;border-radius:8px;background:rgba(247,95,95,.12);border:1px solid var(--rd);color:var(--rd)}
+.vd-foot{font-size:11px;color:var(--dim);line-height:1.6;margin-top:2px}
+.vd-chip{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:12px;cursor:pointer;font-family:var(--fn)}
+html[data-theme="light"] .vd-doc{background:rgba(0,0,0,.05)}
+@media(prefers-color-scheme:light){html:not([data-theme="dark"]) .vd-doc{background:rgba(0,0,0,.05)}}
 
 .grant-item{background:var(--sf2);border-radius:8px;padding:10px 12px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
 .grant-l{font-size:12px}.grant-exp{font-size:11px;color:var(--dim);margin-top:2px}
@@ -547,7 +563,7 @@ html[data-bigtext="1"] body{zoom:1.15}
   <div class="auth-card">
     <div class="auth-logo">📋</div>
     <div class="auth-title">勤怠・訪問管理</div>
-    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.11.03-alc43 (店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
+    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.11.20-alc44 (自家用車の書類：任意保険は「確認日」から「満了日」に変更／本人の「今日」画面に満了14日前（保険）・30日前（車検）からお知らせ、更新後に新しい満了日を入力して申請→管理者・役員が保険証券・車検証のコピーを確認して承認（承認待ちの間は書類提出の案内・却下は理由付きで再申請）／満了日を過ぎて未申請のまま出勤するときは確認画面（打刻は可能）／従業員管理・店舗サマリー・締めチェックの警告も満了日ベース（直接変更は履歴に残る）／新キー ka_vehicle_req。alc43: 店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
     <div class="auth-sub">メールアドレス（管理者/役員）またはユーザー名（スタッフ）とパスワードでログイン</div>
     <div class="fr"><label class="fl">メールアドレス / ユーザー名</label><input class="fi" id="li-user" autocomplete="username" placeholder="例: admin@gmail.com またはユーザー名"></div>
     <div class="fr"><label class="fl">パスワード</label><input class="fi" type="password" id="li-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
@@ -582,6 +598,7 @@ html[data-bigtext="1"] body{zoom:1.15}
   <!-- TODAY -->
   <div id="pg-today" class="page active">
     <div class="card" id="todayStatusEmp" style="display:none"></div>
+    <div class="card" id="vdCardEmp" style="display:none"></div><!-- alc44: 自家用車の書類（任意保険・車検）の満了日 -->
     <div class="card" id="fuelCardEmp" style="display:none"></div><!-- alc40: 自家用車の給油枠 -->
     <!-- alc37: 選任された確認者（運転管理者・副・補助者）向け。トップで判定できる -->
     <div class="card" id="alcTopCardEmp" style="display:none">
@@ -798,12 +815,13 @@ html[data-bigtext="1"] body{zoom:1.15}
     <button class="nb" data-grp="store" onclick="showAdminPg('close',this)">締めチェック<span class="badge-dot" id="closeBadge"></span></button>
     <button class="nb" data-grp="store" id="adminAlcTab" style="display:none" onclick="showAdminPg('alc',this)">酒気確認<span class="badge-dot" id="alcBadge"></span></button>
     <button class="nb" data-grp="store" onclick="showAdminPg('leave',this)">有給管理<span class="badge-dot" id="leaveBadge"></span></button>
-    <button class="nb" data-grp="mgmt" onclick="showAdminPg('mgmt',this)">従業員管理</button>
+    <button class="nb" data-grp="mgmt" onclick="showAdminPg('mgmt',this)">従業員管理<span class="badge-dot" id="mgmtBadge"></span></button><!-- alc44: 車両書類の更新申請があるとき点灯 -->
     <button class="nb" data-grp="mgmt" onclick="showAdminPg('acfg',this)">設定</button>
   </div>
   <!-- ADMIN: 今日 -->
   <div id="pg-admin-today" class="page">
     <div class="card" id="todayStatusAdm" style="display:none"></div>
+    <div class="card" id="vdCardAdm" style="display:none"></div><!-- alc44: 自家用車の書類（任意保険・車検）の満了日 -->
     <div class="card" id="fuelCardAdm" style="display:none"></div><!-- alc40: 自家用車の給油枠 -->
     <!-- alc37: 選任された確認者（運転管理者・副・補助者）向け。トップで判定できる -->
     <div class="card" id="alcTopCardAdm" style="display:none">
@@ -1059,6 +1077,7 @@ html[data-bigtext="1"] body{zoom:1.15}
   </div>
   <div style="padding:13px">
     <div class="card" id="todayStatusExec" style="display:none"></div>
+    <div class="card" id="vdCardExec" style="display:none"></div><!-- alc44: 自家用車の書類（任意保険・車検）の満了日 -->
     <div class="card" id="fuelCardExec" style="display:none"></div><!-- alc40: 自家用車の給油枠 -->
     <div class="card dispPrefs" style="display:none"></div>
     <div class="card">
@@ -1094,7 +1113,7 @@ html[data-bigtext="1"] body{zoom:1.15}
     <!-- alc38: 役員トップで残業・早出・有給をその場で承認（店舗別） -->
     <div class="card" id="execApprCard" style="display:none">
       <div class="ct" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>✅ 承認待ち（店舗別）<span class="badge-dot" id="apprBadgeExec"></span></span><button class="hbtn" onclick="apprRefreshBtn(this)">🔄 最新を取得</button></div>
-      <p style="font-size:12px;color:var(--dim);margin-bottom:11px">各店舗の<b>残業申請（31分以上）・早出・有給申請</b>をここで承認／却下できます。押した瞬間にサーバーの最新を確認してから処理します（取消済み・処理済み・表示後に内容が変わった申請は処理せず、最新の内容で出し直します。<b>通信できないときは処理しません</b>）。有給は<b>残数が足りない申請は承認できません</b>（却下するか本人に取消を依頼）。月の最終確認は「🧾 締めチェック」で。</p>
+      <p style="font-size:12px;color:var(--dim);margin-bottom:11px">各店舗の<b>残業申請（31分以上）・早出・有給申請・自家用車の書類（任意保険・車検）の満了日 更新申請</b>をここで承認／却下できます。押した瞬間にサーバーの最新を確認してから処理します（取消済み・処理済み・表示後に内容が変わった申請は処理せず、最新の内容で出し直します。<b>通信できないときは処理しません</b>）。有給は<b>残数が足りない申請は承認できません</b>（却下するか本人に取消を依頼）。月の最終確認は「🧾 締めチェック」で。</p>
       <div id="apprExecByStore"></div>
     </div>
     <div class="card">
@@ -1165,6 +1184,51 @@ html[data-bigtext="1"] body{zoom:1.15}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
       <button class="sbv" onclick="document.getElementById('fuelModal').classList.remove('open')" style="background:var(--sf2);border:1px solid var(--bd);color:var(--dim)">キャンセル</button>
       <button class="sbv" onclick="submitFuel()">記録する</button>
+    </div>
+  </div>
+</div>
+
+<!-- alc44: 自家用車の書類（任意保険・車検）の満了日 更新申請 -->
+<div class="modal-ov" id="vdModal">
+  <div class="modal">
+    <div class="modal-title" id="vd-title">🚗 任意保険の更新を申請</div>
+    <div id="vd-info" class="fuel-note ok"></div>
+    <div class="fr"><label class="fl">新しい満了日 <span style="color:var(--rd)">必須</span>　<span style="color:var(--dim);font-weight:400" id="vd-doc-hint"></span></label><input type="date" class="fi" id="vd-date" oninput="vdPreview()" onchange="vdPreview()"></div>
+    <div id="vd-preview" style="font-size:12px;line-height:1.7;margin:-4px 0 10px"></div>
+    <div class="fr"><label class="fl">メモ（任意）</label><input type="text" class="fi" id="vd-note" maxlength="100" placeholder="例：保険会社を変更／車を買い替え"></div>
+    <div id="vd-docnote" style="font-size:11px;color:var(--dim);line-height:1.7;margin-bottom:10px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+      <button class="sbv" onclick="closeVdModal()" style="background:var(--sf2);border:1px solid var(--bd);color:var(--dim)">キャンセル</button>
+      <button class="sbv" id="vd-submit" onclick="submitVdReq()">申請する</button>
+    </div>
+  </div>
+</div>
+<!-- alc44: 満了した書類がある状態での出勤（確認画面・打刻は可能） -->
+<div class="modal-ov" id="vdGateModal">
+  <div class="modal">
+    <div class="modal-title">⛔ 自家用車の書類が満了しています</div>
+    <div id="vd-gate-body" style="font-size:13px;line-height:1.8"></div>
+    <div class="dwarn" style="display:block;background:rgba(247,95,95,.08);font-size:12px;line-height:1.8;color:var(--tx)">
+      満了した任意保険・車検のままでは、<b>自家用車を業務に使うことはできません</b>。<br>
+      ・更新が済んでいる場合 → 「新しい満了日を申請する」から満了日を入力してください（打刻はそのあと続けられます）。<br>
+      ・更新がまだの場合 → 至急手続きし、当日の移動方法は管理者に相談してください。
+    </div>
+    <button class="sbv" style="margin-top:12px" onclick="vdGateApply()">📝 新しい満了日を申請する</button>
+    <button class="sbv" onclick="vdGateProceed()" style="background:var(--sf2);border:1px solid var(--yw);color:var(--yw);margin-top:8px">確認しました（出勤へ進む）</button>
+    <button class="sbv" onclick="vdGateClose()" style="background:none;border:1px solid var(--bd);color:var(--dim);margin-top:8px">キャンセル</button>
+  </div>
+</div>
+<!-- alc44: 更新申請の却下（理由） -->
+<div class="modal-ov" id="vdRejectModal">
+  <div class="modal">
+    <div class="modal-title">❌ 更新申請を却下</div>
+    <div id="vd-rej-sub" style="font-size:12px;color:var(--dim);line-height:1.7;margin:-6px 0 10px"></div>
+    <div class="fr"><label class="fl">却下の理由 <span style="color:var(--rd)">必須</span>　<span style="color:var(--dim);font-weight:400">本人の画面に表示されます</span></label>
+      <div id="vd-rej-chips"></div>
+      <input type="text" class="fi" id="vd-rej-reason" maxlength="200" placeholder="例：書類のコピーが未提出です"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+      <button class="sbv" onclick="document.getElementById('vdRejectModal').classList.remove('open')" style="background:var(--sf2);border:1px solid var(--bd);color:var(--dim)">キャンセル</button>
+      <button class="sbv" id="vd-rej-submit" onclick="vdRejectSubmit()" style="background:var(--rd)">却下する</button>
     </div>
   </div>
 </div>
@@ -1474,7 +1538,7 @@ html[data-bigtext="1"] body{zoom:1.15}
 // SUPABASE AUTH
 // ═══════════════════════════════════
 // ★アプリのビルド番号（デプロイのたびに +1 する）。端末が古いキャッシュ版のまま使い続けるのを防ぐ自動更新に使用。
-const APP_BUILD=43;
+const APP_BUILD=44;
 (function autoUpdate(){
   try{
     if(sessionStorage.getItem('au_done'))return; // 1セッション1回のみ（無限リロード防止）
@@ -1664,7 +1728,7 @@ const DB={
       if(k==='ka_alc_checks'){
         const rem=await this._fetchKeyValue(k);
         if(Array.isArray(rem)){const m=alcMergeArrays(Array.isArray(localVal)?localVal:[],rem);this._casLocal(k,rawBefore,m);return m;}
-      }else if(['ka_records','ka_visits','ka_leave_grants','ka_accounts','ka_stores','ka_leave_requests','ka_fuel'].indexOf(k)>=0){
+      }else if(['ka_records','ka_visits','ka_leave_grants','ka_accounts','ka_stores','ka_leave_requests','ka_fuel','ka_vehicle_req'].indexOf(k)>=0){
         const rem=await this._fetchKeyValue(k);
         if(rem!=null){const m=kvMergeForPull(k,localVal,rem);this._casLocal(k,rawBefore,m);return m;}
       }
@@ -1723,7 +1787,7 @@ const DB={
     const seqAt=Object.assign({},this._pushSeq); // alc38: 取得開始時点の送信番号（取得中に始まった送信を見分ける）
     const inflAt=Object.assign({},this._inflight); // alc38: 取得開始時点でまだ送信中だったキー
     const lsAt={}; // alc38: 取得開始時点の端末の保存値（取得中に端末で変わった項目を見分ける）
-    ['ka_records','ka_visits','ka_leave_grants','ka_today','ka_accounts','ka_stores','ka_leave_requests','ka_fuel'].forEach(k=>{try{lsAt[k]=localStorage.getItem(LSK(k));}catch(e){}});
+    ['ka_records','ka_visits','ka_leave_grants','ka_today','ka_accounts','ka_stores','ka_leave_requests','ka_fuel','ka_vehicle_req'].forEach(k=>{try{lsAt[k]=localStorage.getItem(LSK(k));}catch(e){}});
     try{
       const res=await fetch(this._url+'/rest/v1/'+KV_TABLE+'?select=key,value',{headers:this._hdr()});
       if(!res.ok)throw new Error('HTTP '+res.status);
@@ -1749,7 +1813,7 @@ const DB={
           return;
         }
         // ── 記録・訪問・todayMap・アカウント等: union-merge（ローカル固有エントリを消さない）──
-        if(['ka_records','ka_visits','ka_leave_grants','ka_today','ka_accounts','ka_stores','ka_leave_requests','ka_fuel'].indexOf(r.key)>=0){
+        if(['ka_records','ka_visits','ka_leave_grants','ka_today','ka_accounts','ka_stores','ka_leave_requests','ka_fuel','ka_vehicle_req'].indexOf(r.key)>=0){
           try{
             if(r.key==='ka_records')this._recRealRestored=false; // マージ前にリセット
             const localRaw=localStorage.getItem(LSK(r.key));
@@ -3444,6 +3508,14 @@ function cancelLeaveReq(id){
 function updateLeaveBadge(){
   const cnt=leaveRequests.filter(r=>r.status==='pending').length;
   const bd=document.getElementById('leaveBadge');if(bd)bd.classList.toggle('show',cnt>0);
+  try{updateMgmtBadge();}catch(e){} // alc44: 車両書類の更新申請（同じタイミングで更新）
+}
+// alc44: 従業員管理タブのバッジ＝この店舗の自家用車の書類（任意保険・車検）の更新申請が承認待ち
+function updateMgmtBadge(){
+  const bd=document.getElementById('mgmtBadge');if(!bd)return;
+  let ids=null;try{ids=new Set(storeAccounts().map(a=>a.id));}catch(e){}
+  const n=(vehicleReqs||[]).filter(q=>q&&q.status==='pending'&&(!ids||ids.has(q.empId))).length;
+  bd.classList.toggle('show',n>0);
 }
 /* alc39: 有給管理ページ
    ・承認待ちは申請があるときだけ、ページの一番上に出す（承認・却下は役員トップと同じ apprLeave＝押した瞬間に最新を取り込んでから処理）。
@@ -4198,6 +4270,7 @@ function renderAdmin(){
   }).join('')||'<div class="empty">従業員を追加してください（従業員管理タブ）</div>';
 }
 function renderEmpMgmt(){
+  try{updateMgmtBadge();}catch(e){} // alc44
   const isExec=curAcc()?.role==='executive';
   const emps=storeAccounts().filter(a=>a.id!==session?.id),el=document.getElementById('empMgmtList');
   if(!el)return; // 役員ダッシュボード等、リストが無い画面では何もしない
@@ -4235,9 +4308,9 @@ function renderEmpMgmt(){
       </div>
       <div style="display:flex;align-items:center;gap:8px;background:var(--sf2);border-radius:8px;padding:8px 10px">
         <span style="font-size:11px;color:var(--dim);flex-shrink:0">勤務時間:</span>
-        <input type="time" class="fi" style="flex:1;padding:5px 8px;font-size:12px" id="wts_${e.id}" value="${e.workStart||settings.start}" oninput="renderBreakHint('wts_${e.id}','wte_${e.id}','wth_${e.id}')">
+        <input type="time" class="fi" style="flex:1;min-width:0;padding:5px 8px;font-size:12px" id="wts_${e.id}" value="${e.workStart||settings.start}" oninput="renderBreakHint('wts_${e.id}','wte_${e.id}','wth_${e.id}')">
         <span style="font-size:11px;color:var(--dim)">〜</span>
-        <input type="time" class="fi" style="flex:1;padding:5px 8px;font-size:12px" id="wte_${e.id}" value="${e.workEnd||settings.end}" oninput="renderBreakHint('wts_${e.id}','wte_${e.id}','wth_${e.id}')">
+        <input type="time" class="fi" style="flex:1;min-width:0;padding:5px 8px;font-size:12px" id="wte_${e.id}" value="${e.workEnd||settings.end}" oninput="renderBreakHint('wts_${e.id}','wte_${e.id}','wth_${e.id}')">
         <button class="mb mb-b" onclick="adminSetEmpWorkTime('${e.id}')" style="flex-shrink:0">設定</button>
         ${e.workStart?`<button class="mb" style="background:none;border:1px solid var(--dim);color:var(--dim)" onclick="adminClearEmpWorkTime('${e.id}')">解除</button>`:''}
       </div>
@@ -4294,6 +4367,12 @@ function renderEmpMgmt(){
       }).join('')+`</div>`;
   }
   if(!el.innerHTML)el.innerHTML='<div class="empty">他のアカウントがありません</div>';
+  // alc44: 車両書類（任意保険・車検）の満了日 更新申請が承認待ちなら、一覧の先頭で知らせる（該当者のカードの「車両」欄で承認／却下）
+  try{
+    const ids=new Set(storeAccounts().map(a=>a.id)),nm={};accounts.forEach(a=>nm[a.id]=a.name);
+    const pend=(vehicleReqs||[]).filter(q=>q&&q.status==='pending'&&ids.has(q.empId));
+    if(pend.length)el.insertAdjacentHTML('afterbegin',`<div class="dwarn" style="display:block;background:rgba(247,211,79,.1);border-color:var(--yw);color:var(--tx);margin:0 0 10px">🚗 <b>車両書類の更新申請が ${pend.length}件</b> 承認待ちです：${pend.map(q=>`${esc(nm[q.empId]||q.empName||'')}（${esc(VD_LABEL[q.kind]||q.kind)} → ${_vdFmt(q.newExp)}）`).join('／')}<br><span style="font-size:11px;color:var(--dim)">本人から書類のコピーを受け取り、該当者のカードの「車両」欄で承認／却下してください。</span></div>`);
+  }catch(e){}
 }
 function changeEmpRole(id){
   if(id===session?.id){showToast('⚠ 自分自身のロールは変更できません');return;}
@@ -4548,10 +4627,21 @@ function showAdminPg(id,btn){
 // ═══════════════════════════════════
 // TOAST
 // ═══════════════════════════════════
-/* ── alc36: 車両プロファイル（リース／自家用・燃費・任意保険確認日・車検満了日） ── */
+/* ── alc36/alc44: 車両プロファイル（リース／自家用・燃費）と書類（任意保険・車検）の満了日 ── */
 function vehicleBlockHtml(e){
   const own=e.vehicle==='own';
   const on='background:rgba(79,142,247,.15);border:1px solid var(--ac);color:var(--ac)',off='background:none;border:1px solid var(--bd);color:var(--dim)';
+  const legacy=(own&&!_vdValid(e.insuranceExp)&&_vdValid(e.insuranceCheck))?`<span style="font-size:10px;color:var(--dim);width:100%">参考：旧「任意保険 確認日」${_vdFmt(e.insuranceCheck)}（満了日に置き換わりました。保険証券で満了日を確認して登録するか、本人の申請を承認してください）</span>`:'';
+  let reqs='';
+  if(own){
+    try{
+      const nameById={};accounts.forEach(a=>nameById[a.id]=a.name);
+      const pend=vdReqs(e.id).filter(q=>q.status==='pending');
+      if(pend.length)reqs+=`<div style="width:100%"><div class="sec-sep" style="color:var(--yw)">⏳ 満了日の更新申請（承認待ち ${pend.length}件）— 書類のコピーを確認して承認／却下</div>${_apprRowsSafe(pend,_apprVehRowHtml,nameById)}</div>`;
+      const hist=vdReqs(e.id).filter(q=>q.status!=='pending').slice(0,5);
+      if(hist.length)reqs+=`<details style="width:100%"><summary style="cursor:pointer;font-size:11px;color:var(--dim);padding:4px 0">📜 満了日の変更履歴（最新${hist.length}件）</summary>${hist.map(q=>`<div style="font-size:11px;color:var(--dim);padding:3px 0;border-bottom:1px solid var(--bd)">${_vdWhen(q.decidedAt||q.createdAt)}　${esc(VD_LABEL[q.kind]||q.kind)}　${_vdFmt(q.prevExp)} → ${_vdFmt(q.newExp)}　<b style="color:${q.status==='approved'||q.status==='admin'?'var(--gn)':q.status==='rejected'?'var(--rd)':'var(--dim)'}">${_vdStatusLabel(q)}</b>${q.status==='admin'?'（管理者が直接変更）':''}${q.decidedBy?'　'+esc(q.decidedBy):''}${q.reason?'　理由: '+esc(q.reason):''}</div>`).join('')}</details>`;
+    }catch(err){console.warn('vehicle reqs render',err);}
+  }
   return `<div style="display:flex;align-items:center;gap:8px;background:var(--sf2);border-radius:8px;padding:8px 10px;flex-wrap:wrap">
     <span style="font-size:11px;color:var(--dim);flex-shrink:0">車両:</span>
     <button class="mb" style="padding:5px 12px;${!own?on:off}" onclick="adminSetEmpVehicle('${e.id}','lease')">リース車</button>
@@ -4560,37 +4650,362 @@ function vehicleBlockHtml(e){
     <input type="number" inputmode="decimal" class="fi" style="width:72px;padding:5px 8px;font-size:12px" id="veff_${e.id}" value="${e.fuelEff||''}" placeholder="${fuelEff(null)}" min="1" step="0.1">
     <span style="font-size:11px;color:var(--dim)">km/L</span>
     ${own?`<span style="width:100%;height:1px"></span>
-    <span style="font-size:11px;color:var(--dim)">任意保険 確認日</span><input type="date" class="fi" style="flex:1;min-width:120px;padding:5px 8px;font-size:12px" id="vins_${e.id}" value="${e.insuranceCheck||''}">
-    <span style="font-size:11px;color:var(--dim)">車検満了</span><input type="date" class="fi" style="flex:1;min-width:120px;padding:5px 8px;font-size:12px" id="vinsp_${e.id}" value="${e.inspectionExp||''}">`:''}
+    <span style="font-size:11px;color:var(--dim)">任意保険 満了日</span><input type="date" class="fi" style="flex:1;min-width:120px;padding:5px 8px;font-size:12px" id="vins_${e.id}" value="${esc(e.insuranceExp||'')}">
+    <span style="font-size:11px;color:var(--dim)">車検 満了日</span><input type="date" class="fi" style="flex:1;min-width:120px;padding:5px 8px;font-size:12px" id="vinsp_${e.id}" value="${esc(e.inspectionExp||'')}">`:''}
     <button class="mb mb-b" onclick="adminSaveEmpVehicle('${e.id}')" style="flex-shrink:0">保存</button>
-    ${own?`<span style="font-size:10px;color:var(--dim);width:100%">自家用車：出勤時と帰宅時のODOの差＝業務走行（通勤含む）。燃費で割った量を会社負担の給油枠とし、会社カードでの給油記録と突き合わせます。</span>`:''}
+    ${own?`<span style="font-size:10px;color:var(--dim);width:100%">自家用車：出勤時と帰宅時のODOの差＝業務走行（通勤含む）。燃費で割った量を会社負担の給油枠とし、会社カードでの給油記録と突き合わせます。満了日は本人が「今日」画面から更新を申請し、管理者が書類（保険証券・車検証のコピー）を確認して承認すると更新されます。ここで直接変更することもできます（履歴に残ります）。</span>`:''}
+    ${legacy}
     ${vehicleWarnHtml(e)}
+    ${reqs}
   </div>`;
 }
+// alc44: 満了日ベースの警告（従業員管理・店舗サマリー・締めチェックで共通）
 function vehicleWarnHtml(e){
-  if(e.vehicle!=='own')return '';
-  const w=[];const today=todayKey();
-  const dayDiff=(a,b)=>Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000);
-  if(!e.insuranceCheck)w.push('任意保険の確認が未登録（業務使用には対人・対物の任意保険確認が必要）');
-  else if(dayDiff(today,e.insuranceCheck)>365)w.push('任意保険の確認から1年以上経過（再確認してください）');
-  if(!e.inspectionExp)w.push('車検満了日が未登録');
-  else{const d=dayDiff(e.inspectionExp,today);if(d<0)w.push('車検が切れています（業務使用不可）');else if(d<=30)w.push(`車検満了が${d}日後`);}
-  return w.length?`<span style="font-size:10px;color:var(--rd);width:100%">⚠ ${w.map(esc).join('／')}</span>`:`<span style="font-size:10px;color:var(--gn);width:100%">✔ 任意保険・車検の登録あり</span>`;
+  if(!e||e.vehicle!=='own')return '';
+  const w=[],p=[];
+  vdStates(e).forEach(s=>{
+    if(s.state==='none')w.push(`${s.label}の満了日が未登録${s.legacy?'（旧・確認日 '+_vdFmt(s.legacy)+'）':''}`);
+    else if(s.state==='expired')w.push(`${s.label}が満了（${_vdFmt(s.exp)}・業務使用不可）`);
+    else if(s.state==='soon')w.push(`${s.label}の満了が${s.days}日後（${_vdFmt(s.exp)}）`);
+    if(s.pending)p.push(`${s.label} ⏳更新申請中（→ ${_vdFmt(s.pending.newExp)}）`);
+  });
+  let h=w.length?`<span style="font-size:10px;color:var(--rd);width:100%">⚠ ${w.map(esc).join('／')}</span>`
+    :`<span style="font-size:10px;color:var(--gn);width:100%">✔ 任意保険・車検の満了日 登録あり（保険 ${_vdFmt(e.insuranceExp)}／車検 ${_vdFmt(e.inspectionExp)}）</span>`;
+  if(p.length)h+=`<span style="font-size:10px;color:var(--yw);width:100%">${p.map(esc).join('／')}</span>`;
+  return h;
 }
 function adminSetEmpVehicle(id,type){
   const e=accounts.find(a=>a.id===id);if(!e)return;
   e.vehicle=type==='own'?'own':'lease';S.set('ka_accounts',accounts);
-  try{addALog('vehicle',`${e.name}: 車両を${e.vehicle==='own'?'自家用車':'リース車'}に変更`);}catch(err){}
+  try{addALog('vehicle',todayKey(),`${e.name}: 車両を${e.vehicle==='own'?'自家用車':'リース車'}に変更`);}catch(err){} // alc44: 日付を渡していなかった小バグを修正
   renderEmpMgmt();showToast(`✅ ${e.name} の車両を「${e.vehicle==='own'?'自家用車':'リース車'}」にしました`);
 }
 function adminSaveEmpVehicle(id){
   const e=accounts.find(a=>a.id===id);if(!e)return;
   const ef=parseFloat(document.getElementById('veff_'+id)?.value);
   if(document.getElementById('veff_'+id)?.value&&!(ef>0)){showToast('⚠ 燃費は0より大きい数値で入力してください');return;}
+  // alc44: 満了日（空＝未登録に戻す。形式不正は保存しない。10年以上先は年の入力ミスとみなして保存しない）
+  const ins=document.getElementById('vins_'+id),insp=document.getElementById('vinsp_'+id);
+  const chk=(el,lab)=>{if(!el)return undefined;const v=el.value||'';if(!v)return '';if(!_vdValid(v)){showToast(`⚠ ${lab}の満了日の形式が正しくありません`);return null;}if(_vdDayDiff(v,todayKey())>3650){showToast(`⚠ ${lab}の満了日が10年以上先です。年の入力を確認してください`);return null;}return v;};
+  const nIns=chk(ins,'任意保険');if(nIns===null)return;
+  const nInsp=chk(insp,'車検');if(nInsp===null)return;
+  // 登録済みの満了日を空（未登録）に戻すときは確認（うっかり消したときの保護）
+  const clearing=[];
+  if(nIns===''&&_vdValid(e.insuranceExp))clearing.push('任意保険');
+  if(nInsp===''&&_vdValid(e.inspectionExp))clearing.push('車検');
+  if(clearing.length&&!adminSaveEmpVehicle._confirmed){
+    confirmAction(`${e.name} の${clearing.join('・')}の満了日を空（未登録）にします。\n本人の画面には「満了日が未登録」と表示され、登録を促します。よろしいですか？`,()=>{adminSaveEmpVehicle._confirmed=true;try{adminSaveEmpVehicle(id);}finally{adminSaveEmpVehicle._confirmed=false;}},'未登録にする');
+    return;
+  }
   if(ef>0)e.fuelEff=ef;else delete e.fuelEff;
-  const ins=document.getElementById('vins_'+id);if(ins)e.insuranceCheck=ins.value||'';
-  const insp=document.getElementById('vinsp_'+id);if(insp)e.inspectionExp=insp.value||'';
-  S.set('ka_accounts',accounts);renderEmpMgmt();showToast(`✅ ${e.name} の車両情報を保存しました`);
+  const chg=[];
+  if(nIns!==undefined&&nIns!==(e.insuranceExp||'')){chg.push({kind:'insurance',prev:e.insuranceExp||'',next:nIns});e.insuranceExp=nIns;}
+  if(nInsp!==undefined&&nInsp!==(e.inspectionExp||'')){chg.push({kind:'inspection',prev:e.inspectionExp||'',next:nInsp});e.inspectionExp=nInsp;}
+  S.set('ka_accounts',accounts);
+  if(chg.length){
+    const me=curAcc()||{},now=new Date().toISOString();
+    chg.forEach(c=>{
+      vehicleReqs.push({id:uid('vreq'),empId:e.id,empName:e.name,kind:c.kind,newExp:c.next,prevExp:c.prev,note:'',status:'admin',createdAt:now,by:me.name||'',byId:me.id||'',decidedAt:now,decidedBy:me.name||'',reason:'',rev:1});
+      try{addALog('vehicle_doc',todayKey(),`${e.name}: ${VD_LABEL[c.kind]}の満了日を管理者が変更（${_vdFmt(c.prev)} → ${_vdFmt(c.next)}）`);}catch(err){}
+    });
+    S.set('ka_vehicle_req',vehicleReqs);
+  }
+  renderEmpMgmt();
+  const pend=chg.map(c=>vdPending(e.id,c.kind)).filter(Boolean);
+  showToast(pend.length?`✅ ${e.name} の車両情報を保存しました。ℹ ${pend.map(q=>VD_LABEL[q.kind]).join('・')}の更新申請が申請中です。承認または却下で処理してください`:`✅ ${e.name} の車両情報を保存しました`);
+  try{if(session&&session.id===e.id)renderVdCard();}catch(err){}
+}
+/* ── alc44: 自家用車の書類（任意保険・車検）の満了日と更新申請（承認制）
+   ・acc.insuranceExp（任意保険の満了日・新）／acc.inspectionExp（車検満了日）。旧 acc.insuranceCheck（確認日）は参考表示のみ。
+   ・本人は「今日」画面のカードで、満了の14日前（保険）／30日前（車検）からお知らせ → 更新後に新しい満了日を入力して申請。
+     新キー ka_vehicle_req: [{id,empId,empName,kind:'insurance'|'inspection',newExp,prevExp,note,status:'pending'|'approved'|'rejected'|'cancelled'|'admin',createdAt,by,byId,decidedAt,decidedBy,reason,rev}]
+     （同期は id ユニオン。同じ id は rev の大きいほう＝後から処理したほう。'admin'＝管理者が従業員管理で直接変更した履歴）
+   ・管理者・役員が書類（保険証券／車検証のコピー）で満了日を確認して承認 → acc の満了日を更新。却下は理由付きで本人に表示（再申請できる）。
+   ・満了日を過ぎて申請もないまま出勤するときは確認画面（打刻は可能。変更ログに残す）。 */
+const VD_WARN_DAYS={insurance:14,inspection:30};
+const VD_LABEL={insurance:'任意保険',inspection:'車検'};
+const VD_DOC={insurance:'保険証券（新しい保険期間が分かるページ）のコピー',inspection:'車検証（新しい有効期間が分かるもの）のコピー'};
+const VD_FIELD={insurance:'insuranceExp',inspection:'inspectionExp'};
+const APPR_NEED_VEH=['ka_vehicle_req','ka_accounts']; // 更新申請の承認・却下に必要な最新
+let vehicleReqs=[]; // ka_vehicle_req
+const _vdDayDiff=(a,b)=>Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000); // a−b（日）
+const _vdValid=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&!isNaN(new Date(d+'T00:00:00').getTime())&&new Date(d+'T00:00:00').getDate()===parseInt(String(d).slice(8,10),10);
+function _vdFmt(d){if(!_vdValid(d))return '未登録';const x=new Date(d+'T00:00:00');return `${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()}`;}
+function _vdWhen(iso){try{const d=new Date(iso);if(isNaN(d))return '';return `${d.getMonth()+1}/${d.getDate()}`;}catch(e){return '';}}
+function _vdStatusLabel(q){return q?({pending:'申請中',approved:'承認済み',rejected:'却下',cancelled:'取り下げ',admin:'変更'}[q.status]||'処理済み'):'見つかりません';}
+function _vdMergePick(remote,local){return ((local&&local.rev)||0)>((remote&&remote.rev)||0)?local:remote;}
+// その人（・その書類）の申請を新しい順に
+function vdReqs(empId,kind){return (vehicleReqs||[]).filter(q=>q&&q.empId===empId&&(!kind||q.kind===kind)).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));}
+function vdPending(empId,kind){return vdReqs(empId,kind).find(q=>q.status==='pending')||null;}
+// 書類の状態 {kind,label,exp,days,state:'none'|'ok'|'soon'|'expired',pending,rejected,legacy}
+function vdState(acc,kind){
+  const exp=acc?acc[VD_FIELD[kind]]:'';
+  const valid=_vdValid(exp),today=todayKey();
+  const days=valid?_vdDayDiff(exp,today):null;
+  const state=!valid?'none':days<0?'expired':days<=VD_WARN_DAYS[kind]?'soon':'ok';
+  const reqs=acc?vdReqs(acc.id,kind):[];
+  const pending=reqs.find(q=>q.status==='pending')||null;
+  const latest=reqs[0]||null;
+  const rejected=(!pending&&latest&&latest.status==='rejected')?latest:null; // 最新の申請が却下＝再申請を促す（その後に承認・直接変更があれば消える）
+  const legacy=(kind==='insurance'&&!valid&&acc&&_vdValid(acc.insuranceCheck))?acc.insuranceCheck:'';
+  return {kind,label:VD_LABEL[kind],exp:valid?exp:'',days,state,pending,rejected,legacy};
+}
+function vdStates(acc){return ['insurance','inspection'].map(k=>vdState(acc,k));}
+// 新しい満了日の検証 {ok,msg,warn}
+function vdValidate(kind,v,acc){
+  const lab=VD_LABEL[kind]||'書類';
+  if(!v)return {ok:false,msg:'新しい満了日を入力してください'};
+  if(!_vdValid(v))return {ok:false,msg:'日付の形式が正しくありません（カレンダーから選んでください）'};
+  const today=todayKey(),d=_vdDayDiff(v,today);
+  if(d<=0)return {ok:false,msg:`新しい満了日は今日より後の日付を入力してください（入力: ${_vdFmt(v)}）。${lab}の「期間の終わり」の日です`};
+  const cur=acc?acc[VD_FIELD[kind]]:'';
+  if(_vdValid(cur)&&v<=cur)return {ok:false,msg:v===cur?`今の満了日（${_vdFmt(cur)}）と同じです。更新後の新しい満了日を入力してください`:`今の満了日（${_vdFmt(cur)}）より後の日付を入力してください。今の満了日が間違っている場合は管理者に連絡してください`};
+  if(d>3650)return {ok:false,msg:`満了日が10年以上先です（${_vdFmt(v)}）。年の入力を確認してください`};
+  let warn='';
+  if(d>365*3+31)warn=`満了日が3年以上先です（${_vdFmt(v)}）。年の入力に間違いがないか確認してください。`;
+  else if(d<=VD_WARN_DAYS[kind])warn=`入力した満了日（${_vdFmt(v)}）は今日から${d}日後です。${kind==='insurance'?'保険期間の「始まり」ではなく「終わり」':'車検の有効期間の「終わり」'}の日を入力しているか確認してください。`;
+  return {ok:true,msg:'',warn};
+}
+function _vdErr(msg){const pv=document.getElementById('vd-preview');if(pv)pv.innerHTML=`<span style="color:var(--rd)">⚠ ${esc(msg)}</span>`;showToast('⚠ '+msg);}
+/* ── 本人の「今日」画面カード ── */
+function _vdRowHtml(st){
+  const k=st.kind,lab=st.label;
+  const btn=(t,dim)=>`<button class="mb mb-b" style="margin-top:6px${dim?';background:none;border-color:var(--bd);color:var(--dim)':''}" onclick="openVdModal('${k}')">${t}</button>`;
+  let body='',cls='ok';
+  if(st.pending){
+    cls='pend';
+    body=`<div class="vd-t">⏳ ${lab}の更新を申請中（承認待ち）</div>
+      <div class="vd-s">新しい満了日 <b>${_vdFmt(st.pending.newExp)}</b>（${st.pending.prevExp?'前回 '+_vdFmt(st.pending.prevExp)+'／':''}${_vdWhen(st.pending.createdAt)} 申請）</div>
+      <div class="vd-doc">📄 承認には書類の提出が必要です。<b>${VD_DOC[k]}</b>を管理者に提出してください。管理者が書類と申請の満了日を確認して承認すると、この表示が消えます。</div>
+      <button class="mb" style="margin-top:6px;background:none;border:1px solid var(--bd);color:var(--dim)" onclick="cancelVdReq('${esc(st.pending.id)}')">申請を取り下げる（入力し直す）</button>`;
+  }else{
+    if(st.state==='none'){cls='warn';body=`<div class="vd-t">📝 ${lab}の満了日が未登録です</div><div class="vd-s">${k==='insurance'?'保険証券':'車検証'}を確認して、満了日（有効期間の終わりの日）を登録してください。管理者が書類を確認して承認すると登録されます。${st.legacy?`<br><span class="vd-dim">参考：前回の確認日 ${_vdFmt(st.legacy)}</span>`:''}</div>`+btn('満了日を登録する');}
+    else if(st.state==='expired'){cls='ng';body=`<div class="vd-t">⛔ ${lab}の満了日（${_vdFmt(st.exp)}）を過ぎています（${-st.days}日経過）</div><div class="vd-s">${lab}が切れた状態では自家用車を業務に使えません。更新がまだなら至急手続きしてください。更新済みなら新しい満了日を入力して申請してください。</div>`+btn('更新を申請する');}
+    else if(st.state==='soon'){cls='warn';body=`<div class="vd-t">⚠ ${lab}の満了日が近づいています（${_vdFmt(st.exp)}・あと${st.days}日）</div><div class="vd-s">更新の手続きをお願いします。更新が済んだら、新しい満了日を入力して申請してください（${VD_DOC[k]}の提出が必要です）。</div>`+btn('更新を申請する');}
+    else{body=`<div class="vd-t">✔ ${lab}　満了日 ${_vdFmt(st.exp)}<span class="vd-dim">（あと${st.days}日）</span></div><div class="vd-s vd-dim">満了の${VD_WARN_DAYS[k]}日前からお知らせします。先に更新した場合はいつでも申請できます。</div>`+btn('更新を申請する',true);}
+    if(st.rejected)body=`<div class="vd-rej">❌ 前回の申請（満了日 ${_vdFmt(st.rejected.newExp)}・${_vdWhen(st.rejected.decidedAt)} 却下）${st.rejected.reason?`：${esc(st.rejected.reason)}`:''}<br>内容を確認して、もう一度申請してください。</div>`+body;
+  }
+  return `<div class="vd-row ${cls}">${body}</div>`;
+}
+function _vdCardHtml(id){
+  const acc=accounts.find(a=>a.id===id);if(!acc||acc.vehicle!=='own')return '';
+  const sts=vdStates(acc);
+  const alert=sts.some(s=>s.state!=='ok'||s.rejected),pend=sts.some(s=>s.pending);
+  const tag=alert?'<span class="fuel-tag" style="color:var(--yw);border-color:var(--yw)">要確認</span>':pend?'<span class="fuel-tag" style="color:var(--ac);border-color:var(--ac)">承認待ち</span>':'<span class="fuel-tag">登録済み</span>';
+  return `<div class="ct" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>🚗 自家用車の書類（任意保険・車検）</span>${tag}</div>
+    ${sts.map(_vdRowHtml).join('')}
+    <div class="vd-foot">満了日の更新は本人が申請し、管理者が書類のコピーを確認して承認します。表示の満了日が間違っているときは管理者に連絡してください。</div>`;
+}
+function renderVdCard(){
+  const els=['vdCardEmp','vdCardAdm','vdCardExec'].map(i=>document.getElementById(i)).filter(Boolean);
+  if(!els.length)return;
+  const id=session&&session.id;let html='';
+  if(id&&isOwnCar(id)){try{html=_vdCardHtml(id);}catch(e){console.warn('vd card',e);html='';}}
+  els.forEach(e=>{e.innerHTML=html;e.style.display=html?'':'none';});
+}
+/* ── 更新申請モーダル ── */
+let _vdCtx=null; // {kind,after}
+function openVdModal(kind,after){
+  if(!session)return;
+  const acc=curAcc();if(!acc||acc.vehicle!=='own'){showToast('ℹ 自家用車の登録がありません');return;}
+  if(!VD_LABEL[kind])return;
+  const p=vdPending(acc.id,kind);
+  if(p){showToast(`ℹ ${VD_LABEL[kind]}の更新は申請中です（新しい満了日 ${_vdFmt(p.newExp)}）。内容を直す場合は、いったん取り下げてから申請してください`);return;}
+  _vdCtx={kind,after:(typeof after==='function')?after:null};
+  const st=vdState(acc,kind),lab=VD_LABEL[kind];
+  const t=document.getElementById('vd-title');if(t)t.textContent=`🚗 ${lab}の${st.state==='none'?'満了日を登録':'更新を申請'}`;
+  const inf=document.getElementById('vd-info');
+  if(inf){
+    inf.className='fuel-note '+(st.state==='expired'?'ng':'ok');
+    inf.innerHTML=st.state==='none'?`今の満了日：<b>未登録</b>${st.legacy?`（参考：前回の確認日 ${_vdFmt(st.legacy)}）`:''}`
+      :`今の満了日：<b>${_vdFmt(st.exp)}</b>${st.state==='expired'?`（<span style="color:var(--rd)">${-st.days}日経過</span>）`:`（あと${st.days}日）`}`;
+  }
+  const hint=document.getElementById('vd-doc-hint');if(hint)hint.textContent=kind==='insurance'?'保険証券の「保険期間」の終わりの日':'車検証の「有効期間の満了する日」';
+  const dn=document.getElementById('vd-docnote');if(dn)dn.innerHTML=`📄 申請のあと、<b>${VD_DOC[kind]}</b>を管理者に提出してください。管理者が書類と満了日を確認して承認すると反映されます。承認されるまでは「承認待ち」と表示されます。`;
+  const d=document.getElementById('vd-date');if(d){d.value='';try{d.min=todayKey();}catch(e){}}
+  const n=document.getElementById('vd-note');if(n)n.value='';
+  const pv=document.getElementById('vd-preview');if(pv)pv.innerHTML='';
+  const b=document.getElementById('vd-submit');if(b){b.disabled=false;b.textContent='申請する';}
+  const mo=document.getElementById('vdModal');if(mo)mo.classList.add('open');
+}
+function closeVdModal(){_vdCtx=null;const mo=document.getElementById('vdModal');if(mo)mo.classList.remove('open');}
+// 入力中の試算（新しい満了日まであと何日か・入力ミスの注意）
+function vdPreview(){
+  if(!_vdCtx)return;
+  const v=(document.getElementById('vd-date')||{}).value||'',pv=document.getElementById('vd-preview');if(!pv)return;
+  if(!v){pv.innerHTML='';return;}
+  const ck=vdValidate(_vdCtx.kind,v,curAcc());
+  if(!ck.ok){pv.innerHTML=`<span style="color:var(--rd)">⚠ ${esc(ck.msg)}</span>`;return;}
+  const d=_vdDayDiff(v,todayKey());
+  pv.innerHTML=`<span style="color:var(--gn)">✔ 新しい満了日 ${_vdFmt(v)}（今日から ${d}日後）</span>${ck.warn?`<br><span style="color:var(--yw)">⚠ ${esc(ck.warn)}</span>`:''}`;
+}
+async function submitVdReq(){
+  if(!session||!_vdCtx)return;
+  if(_actionGuard.has('vd')){showToast('⏳ 処理中です。少しお待ちください');return;}
+  const kind=_vdCtx.kind,lab=VD_LABEL[kind],acc=curAcc();if(!acc)return;
+  const v=(document.getElementById('vd-date')||{}).value||'';
+  const note=String((document.getElementById('vd-note')||{}).value||'').trim().slice(0,100);
+  const ck=vdValidate(kind,v,acc);
+  if(!ck.ok){_vdErr(ck.msg);return;}
+  const cur=acc[VD_FIELD[kind]]||'';
+  const after=_vdCtx.after;
+  const doCreate=async()=>{
+    if(_actionGuard.has('vd'))return;_actionGuard.add('vd');
+    const btn=document.getElementById('vd-submit');if(btn){btn.disabled=true;btn.textContent='送信中…';}
+    try{
+      // 他の端末の申請・管理者の処理を取り込んでから追加（取り込めなくても申請は進める＝あとで id ユニオンで合流）
+      try{await apprRefresh({keys:APPR_NEED_VEH,totalMs:6000,timeoutMs:4000});}catch(e){}
+      const a2=curAcc()||acc;
+      const p=vdPending(a2.id,kind);
+      if(p){showToast(`ℹ ${lab}の申請は既に受け付けています（新しい満了日 ${_vdFmt(p.newExp)}）`);closeVdModal();renderVdCard();if(typeof after==='function'){try{after();}catch(e){}}return;} // 別の端末で申請済み → 二重に作らず、出勤の続きなどへ
+      const ck2=vdValidate(kind,v,a2);
+      if(!ck2.ok){_vdErr(ck2.msg);return;}
+      const req={id:uid('vreq'),empId:a2.id,empName:a2.name,kind,newExp:v,prevExp:a2[VD_FIELD[kind]]||'',note,status:'pending',createdAt:new Date().toISOString(),by:a2.name,byId:a2.id,decidedAt:null,decidedBy:null,reason:'',rev:1};
+      vehicleReqs.push(req);S.set('ka_vehicle_req',vehicleReqs);
+      try{addALog('vehicle_doc',todayKey(),`${a2.name}: ${lab}の満了日 更新申請（${_vdFmt(req.prevExp)} → ${_vdFmt(v)}）`);}catch(e){}
+      closeVdModal();renderVdCard();
+      showToast(`✅ ${lab}の更新を申請しました。${VD_DOC[kind]}を管理者に提出してください`);
+      if(typeof after==='function'){try{after();}catch(e){}}
+    }finally{_actionGuard.delete('vd');const b=document.getElementById('vd-submit');if(b){b.disabled=false;b.textContent='申請する';}}
+  };
+  const summary=`${lab}の満了日を ${_vdFmt(cur)} → ${_vdFmt(v)} で申請します。\n承認には ${VD_DOC[kind]} の提出が必要です。\nこの内容で申請しますか？`;
+  if(ck.warn){confirmAction(ck.warn+'\n\n'+summary,doCreate,'このまま申請する');return;}
+  confirmAction(summary,doCreate,'申請する');
+}
+// 申請の取り下げ（本人・申請中のみ。最新を確認してから）
+function cancelVdReq(id){
+  const q=(vehicleReqs||[]).find(x=>x.id===id);
+  if(!q||!session||q.empId!==session.id)return;
+  if(q.status!=='pending'){showToast(`ℹ この申請は既に${_vdStatusLabel(q)}です`);renderVdCard();return;}
+  confirmAction(`${VD_LABEL[q.kind]}の更新申請（新しい満了日 ${_vdFmt(q.newExp)}）を取り下げますか？\n取り下げたあと、正しい満了日でもう一度申請できます。`,async()=>{
+    if(_actionGuard.has('vd')){showToast('⏳ 処理中です。少しお待ちください');return;}
+    _actionGuard.add('vd');
+    try{
+      const res=await apprRefresh({keys:['ka_vehicle_req'],totalMs:8000});
+      if(!_apprFreshOk(res,['ka_vehicle_req'])){showToast(_apprFreshMsg(res,['ka_vehicle_req'],'取り下げできませんでした'));return;}
+      const cur=(vehicleReqs||[]).find(x=>x.id===id);
+      if(!cur||cur.status!=='pending'){showToast(`ℹ この申請は既に${_vdStatusLabel(cur)}です（最新に更新しました）`);return;}
+      cur.status='cancelled';cur.decidedAt=new Date().toISOString();cur.decidedBy=(curAcc()||{}).name||'';cur.rev=(cur.rev||1)+1;
+      S.set('ka_vehicle_req',vehicleReqs);
+      try{addALog('vehicle_doc',todayKey(),`${cur.empName||''}: ${VD_LABEL[cur.kind]}の満了日 更新申請を取り下げ（→ ${_vdFmt(cur.newExp)}）`);}catch(e){}
+      showToast('🗑 申請を取り下げました。正しい満了日でもう一度申請してください');
+    }finally{_actionGuard.delete('vd');try{renderVdCard();}catch(e){}}
+  },'取り下げる');
+}
+/* ── 出勤時の確認画面（満了＋未申請のとき。打刻は可能） ── */
+let _vdGate=null,_vdAckDay=''; // {role}／当日に「確認しました」を押した日
+function _vdGateNeeded(){
+  if(!session||!isOwnCar(session.id)||_vdAckDay===todayKey())return false;
+  const acc=curAcc();if(!acc)return false;
+  return vdStates(acc).some(s=>s.state==='expired'&&!s.pending);
+}
+function openVdGate(role){
+  const acc=curAcc();if(!acc)return;
+  _vdGate={role};
+  const ex=vdStates(acc).filter(s=>s.state==='expired'&&!s.pending);
+  const body=document.getElementById('vd-gate-body');
+  if(body)body.innerHTML=ex.map(s=>`<div style="color:var(--rd);font-weight:700">⛔ ${s.label}：満了日 ${_vdFmt(s.exp)}（${-s.days}日経過）</div>`).join('');
+  const mo=document.getElementById('vdGateModal');if(mo)mo.classList.add('open');
+}
+function vdGateClose(){_vdGate=null;const mo=document.getElementById('vdGateModal');if(mo)mo.classList.remove('open');}
+function vdGateApply(){
+  const g=_vdGate;vdGateClose();
+  const acc=curAcc();if(!acc)return;
+  const ex=vdStates(acc).find(s=>s.state==='expired'&&!s.pending);
+  if(!ex){startCheckinDial(g&&g.role);return;}
+  // 申請が送れたら、そのまま出勤の打刻へ（まだ満了のものが残っていればもう一度確認画面）
+  openVdModal(ex.kind,function(){startCheckinDial(g&&g.role);});
+}
+function vdGateProceed(){
+  const g=_vdGate;vdGateClose();
+  const acc=curAcc();
+  try{if(acc){const ex=vdStates(acc).filter(s=>s.state==='expired'&&!s.pending).map(s=>`${s.label}（${_vdFmt(s.exp)}）`).join('・');addALog('vehicle_doc',todayKey(),`${acc.name}: ${ex} の満了を確認して出勤（更新の申請なし）`);}}catch(e){}
+  _vdAckDay=todayKey();
+  startCheckinDial(g&&g.role);
+}
+/* ── 管理者・役員: 承認／却下 ── */
+const _apprSigVeh=q=>[q.kind||'',q.newExp||'',q.prevExp||'',q.empId||'',q.status||'',q.note||''].join('|');
+function _apprVehRowHtml(q,nameById){
+  const acc=accounts.find(a=>a.id===q.empId)||{};
+  const cur=acc[VD_FIELD[q.kind]]||'';
+  const chg=_vdValid(cur)&&cur!==(q.prevExp||'');
+  const past=_vdValid(q.newExp)&&q.newExp<=todayKey(); // 申請の満了日が既に過ぎている（近すぎる日付を入れて、承認が遅れた）
+  const bad=(_vdValid(cur)&&_vdValid(q.newExp)&&q.newExp<cur)||past||!_vdValid(q.newExp);
+  return `<div class="pend-req appr-row" data-kind="veh" data-id="${esc(q.id)}" data-sig="${_apprHash(_apprSigVeh(q))}">
+    <div class="pend-top"><div class="pend-name">👤 ${esc((nameById&&nameById[q.empId])||q.empName||'')}</div><span class="req-status rs-pending">🚗 ${esc(VD_LABEL[q.kind]||q.kind)}</span></div>
+    <div class="pend-info">満了日 ${_vdFmt(q.prevExp)} → <b style="color:var(--tx);font-size:13px">${_vdFmt(q.newExp)}</b>　${_vdWhen(q.createdAt)} 申請${q.note?`<br>💬 ${esc(q.note)}`:''}
+      ${chg?`<br><span style="color:var(--yw)">ℹ 申請のあとに満了日が ${_vdFmt(cur)} に変更されています${_vdValid(q.newExp)&&q.newExp<cur?'（申請の満了日のほうが前のため承認できません。却下して再申請を依頼してください）':q.newExp===cur?'（同じ日付のため、承認すると申請だけが処理済みになります）':''}</span>`:''}
+      ${past?`<br><span style="color:var(--rd)">⚠ 申請の満了日（${_vdFmt(q.newExp)}）は既に過ぎています。却下して、正しい満了日で再申請を依頼してください</span>`:''}${!_vdValid(q.newExp)?'<br><span style="color:var(--rd)">⚠ 申請の満了日が不正です。却下して再申請を依頼してください</span>':''}
+      <br><span style="color:var(--dim)">📄 ${VD_DOC[q.kind]||'書類'}を受け取り、満了日が申請と一致することを確認してから承認してください</span></div>
+    <div class="pend-btns"><button class="app-btn ok" onclick="apprVeh('${esc(q.id)}',1,this)"${bad?' disabled style="opacity:.45"':''}>✅ 承認（書類確認済み）</button><button class="app-btn ng" onclick="apprVeh('${esc(q.id)}',0,this)">❌ 却下</button></div>
+  </div>`;
+}
+function apprVeh(id,ok,btn){
+  const me=curAcc();
+  if(!me||(me.role!=='admin'&&me.role!=='executive')){showToast('⚠ 承認・却下の権限がありません');return;}
+  const q=(vehicleReqs||[]).find(x=>x.id===id);
+  if(!q){showToast('ℹ 申請が見つかりませんでした');return;}
+  if(q.status!=='pending'){showToast(`ℹ この申請は既に${_vdStatusLabel(q)}です`);return;}
+  const nm=(accounts.find(a=>a.id===q.empId)||{}).name||q.empName||'',lab=VD_LABEL[q.kind]||q.kind;
+  if(ok){
+    confirmAction(`👤 ${nm} さんの${lab}の満了日を ${_vdFmt(q.prevExp)} → ${_vdFmt(q.newExp)} に更新します。\n${VD_DOC[q.kind]||'書類'}を受け取り、満了日が申請どおりであることを確認済みであれば「承認する」を押してください。`,
+      ()=>_apprAct(btn,APPR_NEED_VEH,shown=>vdDecide(id,true,'',shown)),'承認する');
+  }else{
+    openVdReject(id,reason=>_apprAct(btn,APPR_NEED_VEH,shown=>vdDecide(id,false,reason,shown)));
+  }
+}
+let _vdRej=null; // {id,cb}
+function openVdReject(id,cb){
+  const q=(vehicleReqs||[]).find(x=>x.id===id);if(!q)return;
+  _vdRej={id,cb};
+  const nm=(accounts.find(a=>a.id===q.empId)||{}).name||q.empName||'';
+  const sub=document.getElementById('vd-rej-sub');if(sub)sub.innerHTML=`👤 ${esc(nm)} さんの${esc(VD_LABEL[q.kind]||q.kind)}の更新申請（満了日 ${_vdFmt(q.prevExp)} → ${_vdFmt(q.newExp)}）を却下します。本人は理由を見て再申請できます。`;
+  const chips=['書類のコピーが未提出です','書類の満了日と申請の日付が一致しません','満了日の入力に誤りがあります（確認して再申請してください）'];
+  const ch=document.getElementById('vd-rej-chips');if(ch)ch.innerHTML=chips.map(c=>`<button type="button" class="vd-chip" onclick="document.getElementById('vd-rej-reason').value=this.textContent">${esc(c)}</button>`).join('');
+  const r=document.getElementById('vd-rej-reason');if(r)r.value='';
+  const mo=document.getElementById('vdRejectModal');if(mo)mo.classList.add('open');
+}
+function vdRejectSubmit(){
+  const c=_vdRej;if(!c)return;
+  const reason=String((document.getElementById('vd-rej-reason')||{}).value||'').trim().slice(0,200);
+  if(!reason){showToast('⚠ 却下の理由を入力してください（本人の画面に表示されます）');return;}
+  _vdRej=null;const mo=document.getElementById('vdRejectModal');if(mo)mo.classList.remove('open');
+  if(typeof c.cb==='function')c.cb(reason);
+}
+// 承認／却下の本体（_apprAct から。最新を取り込んだ後に呼ばれる）
+function vdDecide(id,ok,reason,shown){
+  const me=curAcc();
+  if(!me||(me.role!=='admin'&&me.role!=='executive')){showToast('⚠ 承認・却下の権限がありません');return false;}
+  const q=(vehicleReqs||[]).find(x=>x.id===id);
+  if(!q){showToast('ℹ 申請が見つかりませんでした（最新に更新しました）');return false;}
+  if(q.status!=='pending'){showToast(`ℹ この申請は既に${_vdStatusLabel(q)}です（最新に更新しました）`);return false;}
+  if(shown&&shown.sig&&shown.sig!==_apprHash(_apprSigVeh(q))){showToast('ℹ 表示した後に申請の内容が変わりました。最新の内容を確認してから、もう一度押してください');return false;}
+  const acc=accounts.find(a=>a.id===q.empId),lab=VD_LABEL[q.kind]||q.kind,nm=(acc&&acc.name)||q.empName||'';
+  if(ok){
+    if(!acc){showToast('⚠ 対象の職員が見つかりません');return false;}
+    const f=VD_FIELD[q.kind];if(!f){showToast('⚠ 書類の種類が不明な申請です。却下して再申請を依頼してください');return false;}
+    if(!_vdValid(q.newExp)){showToast('⚠ 申請の満了日が不正です。却下して再申請を依頼してください');return false;}
+    const cur=acc[f]||'';
+    if(q.newExp<=todayKey()){showToast(`⚠ 申請の満了日（${_vdFmt(q.newExp)}）は既に過ぎています。却下して、正しい満了日で再申請を依頼してください`);return false;}
+    if(_vdValid(cur)&&q.newExp<cur){showToast(`⚠ 申請の満了日（${_vdFmt(q.newExp)}）が今の満了日（${_vdFmt(cur)}）より前のため承認できません。却下して再申請を依頼するか、従業員管理で満了日を直してください`);return false;}
+    if(cur!==(q.prevExp||''))q.prevAtApprove=cur; // 申請後に変わっていた場合は、承認時点の値も残す
+    if(acc[f]!==q.newExp){acc[f]=q.newExp;S.set('ka_accounts',accounts);} // 同じ日付（管理者が先に直接変更済み）なら申請だけ処理済みにする
+  }
+  q.status=ok?'approved':'rejected';q.decidedAt=new Date().toISOString();q.decidedBy=me.name||'';q.reason=ok?'':String(reason||'').slice(0,200);q.rev=(q.rev||1)+1;
+  S.set('ka_vehicle_req',vehicleReqs);
+  try{addALog('vehicle_doc',todayKey(),`${nm}: ${lab}の満了日 更新申請を${ok?'承認':'却下'}（${_vdFmt(q.prevExp)} → ${_vdFmt(q.newExp)}${ok?'':'／理由: '+(q.reason||'-')}）`);}catch(e){}
+  showToast(ok?`✅ ${nm} さんの${lab}の満了日を ${_vdFmt(q.newExp)} に更新しました`:`❌ ${nm} さんの${lab}の更新申請を却下しました`);
+  try{if(document.getElementById('pg-admin-mgmt')?.classList.contains('active'))renderEmpMgmt();}catch(e){}
+  try{if(document.getElementById('pg-admin-close')?.classList.contains('active'))renderCloseCheck();else updateCloseBadge();}catch(e){}
+  try{updateMgmtBadge();}catch(e){}
+  try{if(session&&session.id===q.empId)renderVdCard();}catch(e){}
+  return true;
+}
+// 締めチェック: 承認待ちの更新申請（参考・件数に含めない）
+function _vdCloseHtml(ids,nameById){
+  const pend=(vehicleReqs||[]).filter(q=>q&&q.status==='pending'&&(ids||[]).indexOf(q.empId)>=0);
+  if(!pend.length)return '';
+  return `<div class="card"><div class="ct">🚗 車両書類の更新申請（承認待ち ${pend.length}件・参考）</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.7">自家用車の任意保険・車検の満了日の更新申請です。書類のコピーを確認して、従業員管理の「車両」欄（または役員トップの承認待ち）で承認／却下してください（締めの件数には含めていません）。</div>${pend.map(q=>`<div style="font-size:12px;padding:5px 4px;border-bottom:1px solid var(--bd)">👤 ${esc((nameById||{})[q.empId]||q.empName||'')}　${esc(VD_LABEL[q.kind]||q.kind)}　${_vdFmt(q.prevExp)} → <b>${_vdFmt(q.newExp)}</b>　<span style="color:var(--dim)">${_vdWhen(q.createdAt)} 申請</span></div>`).join('')}<button class="sbv" style="margin-top:10px" onclick="showAdminPgById('mgmt')">従業員管理で処理する</button></div>`;
 }
 /* ── alc36: 自家用車の給油クレジット（業務走行 ÷ 燃費 ＝ 会社負担枠L、会社カード給油Lと突合、残高は月をまたいで繰越） ── */
 let fuelLogs=[]; // [{id,empId,date,liters,yen,odo,createdAt}]
@@ -5131,6 +5546,7 @@ function kvMergeForPull(key,localVal,remoteVal){
     if(key==='ka_leave_grants')return _kvMergeByEmp(localVal,remoteVal,e=>e.grantDate||e.id||e.date,_lgMergePick);
     if(key==='ka_today')return Object.assign({},localVal||{},remoteVal||{}); // remote優先・local固有empIdは保持
     if(key==='ka_accounts'||key==='ka_stores'||key==='ka_leave_requests'||key==='ka_fuel')return _kvMergeArr(localVal,remoteVal,e=>e.id);
+    if(key==='ka_vehicle_req')return _kvMergeArr(localVal,remoteVal,e=>e.id,_vdMergePick); // alc44: 同じ id は rev の大きいほう（後から承認・却下・取り下げしたほう）
   }catch(e){console.warn('kv merge failed',key,e);}
   return remoteVal;
 }
@@ -5154,7 +5570,7 @@ function _kvMergeRaced(key,before,now,remote){
     if(key!=='ka_leave_grants')Object.keys(base).forEach(id=>{if(Array.isArray(base[id]))base[id].sort((a,b)=>(b.date||'').localeCompare(a.date||''));});
   }else if(key==='ka_today'){
     Object.keys(now||{}).forEach(id=>{if(JSON.stringify((before||{})[id])!==JSON.stringify(now[id]))base[id]=now[id];});
-  }else if(Array.isArray(base)){ // ka_accounts・ka_stores・ka_leave_requests・ka_fuel（id 単位）
+  }else if(Array.isArray(base)){ // ka_accounts・ka_stores・ka_leave_requests・ka_fuel・ka_vehicle_req（id 単位）
     const bm={};(before||[]).forEach(e=>{if(e&&e.id!=null)bm[e.id]=JSON.stringify(e);});
     (now||[]).forEach(e=>{
       if(!e||e.id==null||bm[e.id]===JSON.stringify(e))return;
@@ -5485,6 +5901,7 @@ function closeDial(){document.getElementById('dialModal').classList.remove('open
 let _dialOdo=null; // {carrier:'odoNow'|'aOdoNow'|'eOdoNow'}
 function startCheckinDial(role){
   if(!session)return;
+  try{if(_vdGateNeeded()){openVdGate(role);return;}}catch(e){console.warn('vd gate',e);} // alc44: 満了した書類（未申請）があれば確認画面（打刻は可能）
   const map={emp:{carrier:'odoNow',dom:'emp',cb:function(){return stamp('checkin',false);}},
              adm:{carrier:'aOdoNow',dom:'adm',cb:function(){return adminStamp('checkin',false);}},
              exec:{carrier:'eOdoNow',dom:'exec',cb:function(){return execStamp('checkin',false);}}};
@@ -5795,6 +6212,7 @@ function dataIntegrityCheck(){
   if(!Array.isArray(alcChecks))problems.push('alcChecks が配列ではありません');
   if(!isObj(todayMap))problems.push('todayMap がオブジェクトではありません');
   if(!Array.isArray(leaveRequests))problems.push('leaveRequests が配列ではありません');
+  if(!Array.isArray(vehicleReqs))problems.push('vehicleReqs が配列ではありません'); // alc44
   if(isObj(records)){
     let bad=0;
     Object.entries(records).forEach(([id,arr])=>{ if(!Array.isArray(arr)){bad++;return;} arr.forEach(r=>{ if(!r||typeof r.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))bad++; }); });
@@ -5938,6 +6356,7 @@ function renderTodayStatus(){
   ['todayStatusEmp','todayStatusAdm','todayStatusExec'].forEach(function(x){const e=document.getElementById(x);if(e){e.innerHTML=html;e.style.display='';}});
   try{renderDisplayPrefs();}catch(e){}
   try{renderSyncPill();}catch(e){}
+  try{renderVdCard();}catch(e){} // alc44: 自家用車の書類（任意保険・車検）の満了日
   try{renderFuelCard();}catch(e){} // alc40: 自家用車の給油枠カード
   try{renderHolBtn();}catch(e){}
   // 旧・分散表示は統合カードに集約（重複を避ける）
@@ -6208,6 +6627,7 @@ function renderCloseCheck(){
   if(d.early.length){h+=`<div class="card"><div class="ct">🌅 早出あり（未処理 ${d.early.length}件）</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.7">所定始業より前に出勤した記録です。早出は原則禁止で事前申請が必要なため、<b>事前に申請・許可した早出のみ「承認」</b>してください。承認すると始業前の時間が残業に加算されます。許可していない場合は「対象外」にしてください（残業には加算されません）。</div>${d.early.map(x=>_earlyRowHtml(x,d.nameById)).join('')}</div>`;}
   if(d.lvPend.length){h+=`<div class="card"><div class="ct">🏖 有給 申請中（${d.lvPend.length}件）</div><button class="sbv" onclick="showAdminPgById('leave')">有給管理タブで承認する</button></div>`;}
   h+=_fuelCloseHtml(d.ids,month,d.nameById); // alc36
+  try{h+=_vdCloseHtml(d.ids,d.nameById);}catch(e){} // alc44
   sec.innerHTML=h;
   updateCloseBadge();
 }
@@ -6277,7 +6697,7 @@ function updateCloseBadge(){
    ・処理は管理画面と同じ関数（otDecide／earlyDecide／approveLeave／rejectLeave）＝結果は締めチェック・有給管理と同じ。
    ・「残業31分以上で未申請」は参考表示（件数に含めない）。早出・未申請は運用開始日 APPR_SINCE 以降の打刻のみ対象。 */
 const APPR_SINCE='2026-10-01'; // 残業申請制・早出事前申請の運用開始日（これより前の打刻は早出・未申請の一覧に出さない）
-const APPR_KEYS=['ka_records','ka_leave_requests','ka_locked_months','ka_locked_emp_months','ka_leave_grants','ka_accounts'];
+const APPR_KEYS=['ka_records','ka_leave_requests','ka_locked_months','ka_locked_emp_months','ka_leave_grants','ka_accounts','ka_vehicle_req'];
 const APPR_NEED_REC=['ka_records','ka_locked_months','ka_locked_emp_months']; // 残業・早出の処理に必要な最新
 const APPR_NEED_LV=['ka_leave_requests','ka_leave_grants','ka_accounts'];   // 有給の処理に必要な最新（申請・付与・有給設定）
 let _apprRefreshing=null,_apprRefreshSig='',_apprBulkJob=null;
@@ -6308,6 +6728,8 @@ function _apprApplyRemote(k,rem){
     const m=kvMergeForPull(k,leaveGrants,rem);leaveGrants=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
   }else if(k==='ka_accounts'){
     const m=kvMergeForPull(k,accounts,rem);accounts=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
+  }else if(k==='ka_vehicle_req'){ // alc44
+    const m=kvMergeForPull(k,vehicleReqs,rem);vehicleReqs=Array.isArray(m)?m:vehicleReqs;try{localStorage.setItem(LSK(k),JSON.stringify(vehicleReqs));}catch(e){}
   }else if(k==='ka_locked_months'||k==='ka_locked_emp_months'){
     // まるごと1値のキー: 自分が直前に送ったばかりなら端末を優先（pullAll と同じ保護）
     const fl=DB._recentlyFlushed&&DB._recentlyFlushed.get(k);
@@ -6394,10 +6816,12 @@ function apprStoreData(ids){
     });
   });
   const lv=(leaveRequests||[]).filter(q=>q&&q.status==='pending'&&ids.has(q.empId));
+  const veh=(vehicleReqs||[]).filter(q=>q&&q.status==='pending'&&ids.has(q.empId)); // alc44: 車両書類（任意保険・車検）の満了日 更新申請
   const desc=(a,b)=>String(b.r.date||'').localeCompare(String(a.r.date||''));
   otPend.sort(desc);early.sort(desc);otUnapplied.sort(desc);
   lv.sort((a,b)=>String(a.targetDate||'').localeCompare(String(b.targetDate||''))); // 有給は取得日の近い順（承認の順番＝残数の消化順）
-  return {otPend,early,otUnapplied,lv,total:otPend.length+early.length+lv.length};
+  veh.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+  return {otPend,early,otUnapplied,lv,veh,total:otPend.length+early.length+lv.length+veh.length};
 }
 function _apprIds(storeId){return new Set(accounts.filter(a=>storeId?a.storeId===storeId:!a.storeId).map(a=>a.id));}
 const _apprLocked=(date,empId)=>isMonthLocked(String(date||'').slice(0,7),empId);
@@ -6460,7 +6884,7 @@ function renderExecApprovals(){
       grand+=d.total;
       if(!g.id&&!d.total)return ''; // 役員グループは承認待ちがあるときだけ出す
       const lockedN=d.otPend.filter(x=>_apprLocked(x.r.date,x.id)).length+d.early.filter(x=>_apprLocked(x.r.date,x.id)).length;
-      const badge=d.total?`<span style="color:var(--rd);font-weight:700">🔴未処理 ${d.total}</span> <span style="display:inline-block;font-size:11px;color:var(--dim);font-weight:400">（残業${d.otPend.length}・早出${d.early.length}・有給${d.lv.length}${lockedN?`・うち🔒ロック中 ${lockedN}`:''}）</span>`:'<span style="color:var(--gn)">✅承認待ちなし</span>';
+      const badge=d.total?`<span style="color:var(--rd);font-weight:700">🔴未処理 ${d.total}</span> <span style="display:inline-block;font-size:11px;color:var(--dim);font-weight:400">（残業${d.otPend.length}・早出${d.early.length}・有給${d.lv.length}${d.veh.length?`・車両書類${d.veh.length}`:''}${lockedN?`・うち🔒ロック中 ${lockedN}`:''}）</span>`:'<span style="color:var(--gn)">✅承認待ちなし</span>';
       const closeBtn=g.id?`<button class="hbtn" style="flex-shrink:0" onclick="apprOpenClose('${esc(g.id)}')">🧾 締めチェック</button>`:'';
       let body='';
       if(d.otPend.length){
@@ -6474,6 +6898,7 @@ function renderExecApprovals(){
           +_apprRowsSafe(d.early,_apprEarlyRowHtml,nameById);
       }
       if(d.lv.length)body+=_apprSec(`🏖 有給 申請中（${d.lv.length}件）`)+_apprRowsSafe(d.lv,_apprLeaveRowHtml,nameById);
+      if(d.veh.length)body+=_apprSec(`🚗 車両書類の更新（承認待ち ${d.veh.length}件）`)+'<div style="font-size:11px;color:var(--dim);line-height:1.6;margin:0 2px 6px">自家用車の任意保険・車検の満了日の更新申請です。本人から書類のコピーを受け取り、満了日が一致することを確認してから承認してください。</div>'+_apprRowsSafe(d.veh,_apprVehRowHtml,nameById); // alc44
       if(!d.total)body+='<div class="empty" style="padding:12px">承認待ちはありません ✨</div>';
       body+=_apprUnappliedHtml(d.otUnapplied,nameById);
       return `<div data-appr-store="${esc(g.id)}" style="margin-bottom:10px;border:1px solid var(--bd);border-radius:10px;padding:8px 8px 10px">
@@ -6492,7 +6917,7 @@ function renderExecApprovals(){
 async function _apprPushCheck(){
   await _withTimeout(DB._pushQueue,20000);
   try{
-    const ks=['ka_records','ka_leave_requests'];
+    const ks=['ka_records','ka_leave_requests','ka_vehicle_req','ka_accounts'];
     if(ks.some(k=>((DB._inflight&&DB._inflight[k])||0)>0))showToast('⏳ 送信に時間がかかっています。届かなかった場合は一覧に戻るので、電波の良い場所でアプリを開き直して、もう一度処理してください');
     else if(DB._dirtyKeys&&ks.some(k=>DB._dirtyKeys.has(k)))showToast('⚠ 通信できず送信が保留中です。電波の良い場所でアプリを開き直し、一覧に残っていればもう一度処理してください');
   }catch(e){}
@@ -6516,6 +6941,7 @@ async function _apprAct(btn,need,fn){
     btns.forEach(b=>b.disabled=false);if(btn&&label)btn.textContent=label;
     _actionGuard.delete('appr');
     try{renderExecApprovals();}catch(e){}
+    try{if(document.getElementById('pg-admin-mgmt')?.classList.contains('active'))renderEmpMgmt();}catch(e){} // alc44: 従業員管理から処理したときは、処理できなかった場合も最新の一覧に描き直す
   }
   if(changed)await _apprPushCheck();
   return changed;
@@ -8458,6 +8884,8 @@ function loadStateFromLocal(){
   lockedEmpMonths=S.get('ka_locked_emp_months')||{};
   alcChecks=S.get('ka_alc_checks')||[];
   fuelLogs=S.get('ka_fuel')||[]; // alc36
+  vehicleReqs=S.get('ka_vehicle_req')||[]; // alc44
+  if(!Array.isArray(vehicleReqs))vehicleReqs=[];
   try{dataIntegrityCheck();}catch(e){console.warn('integrity check error',e);} // alc33: 読み取り専用の整合性チェック（データは一切書き換えない）
   sanitizeTodayMap(); // ★同期で復活しうる古い「勤務中」状態を records と整合（誤自動退勤の防止）
   pruneAlcChecks(); // 13ヶ月より古い確認記録を削除（1年保存義務+余裕分）
