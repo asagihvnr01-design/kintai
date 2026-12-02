@@ -564,7 +564,7 @@ html[data-bigtext="1"] body{zoom:1.15}
   <div class="auth-card">
     <div class="auth-logo">📋</div>
     <div class="auth-title">勤怠・訪問管理</div>
-    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.11.20-alc45 (退勤時刻のダイヤルに「🕔 定時（所定終業）にセット」ボタン。alc44: 自家用車の書類：任意保険は「確認日」から「満了日」に変更／本人の「今日」画面に満了14日前（保険）・30日前（車検）からお知らせ、更新後に新しい満了日を入力して申請→管理者・役員が保険証券・車検証のコピーを確認して承認（承認待ちの間は書類提出の案内・却下は理由付きで再申請）／満了日を過ぎて未申請のまま出勤するときは確認画面（打刻は可能）／従業員管理・店舗サマリー・締めチェックの警告も満了日ベース（直接変更は履歴に残る）／新キー ka_vehicle_req。alc43: 店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
+    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.12.02-alc46 (端末をまたいだ同期の根本修正: 別の端末での出勤・退勤を引き継ぐ（打刻カードを同期後に更新・二重打刻を防止・退勤は保存できたときだけ完了表示）／各端末が「変えた箇所の控え」を自分専用の行へ送り、どの端末からでも反映・復元（古い手元のコピーで丸ごと上書きしない・送信前に必ず最新と統合）／酒気確認: 記録を写真送信より先に作成・人の確認は自動承認に負けない・自動承認は最新を取り込めた直後だけ／有給・残業の承認、変更ログも同じ仕組みで保護／開いたままの端末にも約1分ごとに他の端末の変更を反映。alc45: 退勤時刻のダイヤルに「🕔 定時（所定終業）にセット」ボタン。alc44: 自家用車の書類：任意保険は「確認日」から「満了日」に変更／本人の「今日」画面に満了14日前（保険）・30日前（車検）からお知らせ、更新後に新しい満了日を入力して申請→管理者・役員が保険証券・車検証のコピーを確認して承認（承認待ちの間は書類提出の案内・却下は理由付きで再申請）／満了日を過ぎて未申請のまま出勤するときは確認画面（打刻は可能）／従業員管理・店舗サマリー・締めチェックの警告も満了日ベース（直接変更は履歴に残る）／新キー ka_vehicle_req。alc43: 店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
     <div class="auth-sub">メールアドレス（管理者/役員）またはユーザー名（スタッフ）とパスワードでログイン</div>
     <div class="fr"><label class="fl">メールアドレス / ユーザー名</label><input class="fi" id="li-user" autocomplete="username" placeholder="例: admin@gmail.com またはユーザー名"></div>
     <div class="fr"><label class="fl">パスワード</label><input class="fi" type="password" id="li-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
@@ -1540,7 +1540,7 @@ html[data-bigtext="1"] body{zoom:1.15}
 // SUPABASE AUTH
 // ═══════════════════════════════════
 // ★アプリのビルド番号（デプロイのたびに +1 する）。端末が古いキャッシュ版のまま使い続けるのを防ぐ自動更新に使用。
-const APP_BUILD=45;
+const APP_BUILD=46;
 (function autoUpdate(){
   try{
     if(sessionStorage.getItem('au_done'))return; // 1セッション1回のみ（無限リロード防止）
@@ -1600,12 +1600,21 @@ const LSK=k=>LS_PREFIX+k;
 const S={
   get:k=>{try{return JSON.parse(localStorage.getItem(LSK(k)));}catch(e){return null;}},
   set:(k,v)=>{
-    try{localStorage.setItem(LSK(k),JSON.stringify(v));}catch(e){
+    let raw;
+    try{
+      raw=JSON.stringify(v);
+      // alc46: 当日状態（ka_today）は、前回の保存から変わっていなければ保存も送信もしない（毎分の処理が他の端末の出勤状態を上書きしていた）
+      if(k==='ka_today'&&JR.on&&typeof JR.shadow.ka_today==='string'&&JR.shadow.ka_today===raw&&localStorage.getItem(LSK(k))===raw)return;
+      localStorage.setItem(LSK(k),raw);
+    }catch(e){
       console.error('localStorage full:',e);
       if(typeof showToast==='function')showToast('⚠ ストレージ容量が上限に達しました。管理者に連絡してください。');
       return;
     }
-    if(k!=='ka_session')DB._push(k,v);
+    if(k==='ka_session')return;
+    try{JR.capture(k,v,raw);}catch(e){console.warn('journal capture failed',k,e);} // alc46: 変えた箇所の控えを作って送る
+    if(k==='ka_audit'&&JR.on){DB._auditSoon();return;} // alc46: 変更ログの塊は少し後でまとめて送る（1件ごとの内容は控えで即送信済み）
+    DB._push(k,v);
   },
   del:k=>localStorage.removeItem(LSK(k)),
   sizeKB:()=>{let t=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith(LS_PREFIX))continue;t+=k.length+(localStorage.getItem(k)||'').length;}return Math.round(t/1024);}
@@ -1641,6 +1650,7 @@ const DB={
     if(this._url&&this._key)SB.init(this._url,this._key);
     // 起動時に未同期キーを復元
     try{const saved=JSON.parse(localStorage.getItem(LSK('ka_dirty_keys'))||'[]');saved.filter(k=>typeof k==='string'&&k.startsWith('ka_')).forEach(k=>this._dirtyKeys.add(k));}catch(e){} // alc35: null等の残骸は読み込まない
+    try{JR.init();}catch(e){console.warn('journal init failed',e);} // alc46
   },
 
   configured(){return !!(this._url&&this._key);},
@@ -1672,39 +1682,151 @@ const DB={
   _stuckMinMs:8000,
   _pushTimeoutMs:90000, // alc38: 送信の上限（応答が返らない送信でキューが止まり続けないように。遅いだけの送信は切らない長さ。上限を超えたら失敗＝未送信として自動再送）
 
+  _getTimeoutMs:60000, // alc46: 1キーの取得の上限
+  // alc46: 変更ログ（約300KB）の塊は、記録のたびに送らず2分後にまとめて送る。1件ごとの内容は控え（数百バイト）で即送信しているので、
+  //   送る前にアプリを閉じても他の端末には見え、次に同期した端末がサーバーの塊へ反映する。
+  _auditT:null,
+  _auditSoon(){
+    if(this._auditT||!this.configured())return;
+    this._auditT=setTimeout(()=>{this._auditT=null;this._auditFlushNow();},120000);
+  },
+  _auditFlushNow(){
+    try{if(this._auditT){clearTimeout(this._auditT);this._auditT=null;}const raw=localStorage.getItem(LSK('ka_audit'));if(raw!==null)return this._push('ka_audit',JSON.parse(raw));}catch(e){}
+    return Promise.resolve();
+  },
+  _markDirty(k){if(typeof k!=='string'||!k.startsWith('ka_'))return;this._dirtyKeys.add(k);this._saveDirtyKeys();},
+  // alc46: 1キーを取得。{ok:true,value}（サーバーに無いキーは value=undefined）／{ok:false}（通信エラー・時間切れ）。失敗と「無い」を区別する
+  async _fetchKeyEx(k,ms){
+    let ctl=null,tm=null;
+    try{
+      try{if(typeof AbortController!=='undefined'){ctl=new AbortController();tm=setTimeout(()=>{try{ctl.abort();}catch(_){}},ms||this._getTimeoutMs);}}catch(_){ctl=null;}
+      const res=await fetch(this._url+'/rest/v1/'+KV_TABLE+'?select=value&key=eq.'+encodeURIComponent(k),{headers:this._hdr(),signal:ctl?ctl.signal:undefined});
+      if(!res||!res.ok)return {ok:false};
+      const rows=await res.json();
+      if(!Array.isArray(rows))return {ok:false};
+      return {ok:true,value:(rows[0]&&('value' in rows[0]))?rows[0].value:undefined};
+    }catch(e){return {ok:false};}
+    finally{if(tm)clearTimeout(tm);}
+  },
+  // alc46: 複数行を取得（q は PostgREST の絞り込み。例 'key=in.(kjv,ka_alc_ver)'・'key=like.kjr.*'）。{ok,rows}
+  async _fetchRows(q,ms){
+    let ctl=null,tm=null;
+    try{
+      try{if(typeof AbortController!=='undefined'){ctl=new AbortController();tm=setTimeout(()=>{try{ctl.abort();}catch(_){}},ms||15000);}}catch(_){ctl=null;}
+      const res=await fetch(this._url+'/rest/v1/'+KV_TABLE+'?select=key,value&'+q,{headers:this._hdr(),signal:ctl?ctl.signal:undefined});
+      if(!res||!res.ok)return {ok:false,rows:[]};
+      const rows=await res.json();
+      return Array.isArray(rows)?{ok:true,rows}:{ok:false,rows:[]};
+    }catch(e){return {ok:false,rows:[]};}
+    finally{if(tm)clearTimeout(tm);}
+  },
+  // alc46: 1キーを送る（成功なら true）
+  async _post(k,v){
+    let ctl=null,tm=null;
+    try{
+      try{if(typeof AbortController!=='undefined'){ctl=new AbortController();tm=setTimeout(()=>{try{ctl.abort();}catch(_){}},this._pushTimeoutMs);}}catch(_){ctl=null;}
+      const res=await fetch(this._url+'/rest/v1/'+KV_TABLE,{
+        method:'POST',
+        headers:this._hdr(),
+        body:JSON.stringify({key:k,value:v}),
+        signal:ctl?ctl.signal:undefined
+      });
+      if(res&&(res.ok||res.status===201||res.status===200))return true;
+      console.warn('Supabase push failed:',k,'status:',res&&res.status);
+      return false;
+    }catch(e){console.warn('Supabase push error:',k,e);return false;}
+    finally{if(tm)clearTimeout(tm);}
+  },
+  // alc46: 統合が必要なキーの送信 ＝「取得 → 端末の値と統合 → 全端末の控えを反映 → 違いがあれば送信」。
+  //   取得できなければ送らない（'fail'。未送信のまま次回に再送）＝古い手元のコピーで丸ごと上書きしない。
+  //   戻り値: 'ok'（送った）／'same'（サーバーは既に同じ内容）／'fail'／'stale'（統合中に新しい操作が始まった。seq0 を渡したときだけ）
+  async _syncKey(k,seq0){
+    // 塊と一緒に、控えの番号（kjv）も確認する。前回から変わっていれば直近の控えを先に取り込む
+    // （他の端末の削除・判定・承認を知らないまま統合して、消した記録を復活させたり古い値を送ったりしないため）
+    const jvp=(JR.on&&k!=='ka_today')?this._fetchKeyEx('kjv',8000):null;
+    const f=await this._fetchKeyEx(k);
+    if(!f.ok)return 'fail';
+    if(jvp){
+      try{
+        const jv=await jvp;
+        if(jv.ok&&jv.value!==undefined&&jv.value!==JR._verSeen){
+          const jr=await this._fetchRows('key=like.kjr.*',10000);
+          if(jr.ok){JR.ingest(jr.rows);JR._verSeen=jv.value;}
+        }
+      }catch(e){}
+    }
+    const raw=localStorage.getItem(LSK(k));
+    if(raw===null)return 'same';
+    let local;try{local=JSON.parse(raw);}catch(e){return 'fail';}
+    let merged;
+    if(f.value===undefined||f.value===null)merged=(k==='ka_today')?local:JR.applyOps(k,local);
+    else merged=JR.merge(k,local,f.value);
+    if(seq0!==undefined&&((this._pushSeq[k]||0)!==seq0||(this._inflight[k]||0)>0))return 'stale';
+    this._casLocal(k,raw,merged); // 端末の保存値も統合結果へ（取得の間に端末で新しい操作があればそちらを残す）
+    if(f.value!==undefined&&f.value!==null&&JR.same(k,merged,f.value)){this._tdSent(k,merged);return 'same';}
+    const ok=await this._post(k,merged);
+    if(ok)this._tdSent(k,merged);
+    return ok?'ok':'fail';
+  },
+  // alc46: 当日状態（ka_today）で「この端末が変えた人」の印を、届いた分だけ消す
+  _tdSent(k,sent){
+    if(k!=='ka_today')return;
+    try{
+      const cur=JSON.parse(localStorage.getItem(LSK(k))||'{}')||{};let ch=false;
+      Object.keys(JR.tdDirty).forEach(id=>{if(JR.eq(cur[id],sent?sent[id]:undefined)){delete JR.tdDirty[id];ch=true;}});
+      if(ch)JR.save();
+    }catch(e){}
+  },
+  // alc46: 取り込みの結果、端末のほうがサーバーより進んでいた（他の端末の控え・端末にしか無い記録がある）キーを、少し待ってから送り直す。
+  //   どの端末からでもサーバーの塊を復元できるようにするため。送信は _syncKey（取得→統合）なので、既に直っていれば何も送らない。
+  _healSoon(keys){
+    if(!JR.on||!keys||!keys.length)return;
+    const now=Date.now();
+    keys.forEach(k=>{
+      if(this._dirtyKeys.has(k)||(this._inflight[k]||0)>0)return;
+      if((now-(JR._healAt[k]||0))<JR.HEAL_MIN_MS)return;
+      JR._healAt[k]=now;
+      setTimeout(()=>{
+        try{
+          if(this._dirtyKeys.has(k)||(this._inflight[k]||0)>0)return;
+          const raw=localStorage.getItem(LSK(k));
+          if(raw!==null)this._push(k,JSON.parse(raw));
+        }catch(e){}
+      },1500+Math.floor(Math.random()*4000));
+    });
+  },
+
   // Push to Supabase with dirty tracking
-  async _push(k,v){
+  // alc46: 統合が必要なキー（JR.MERGE）は、送る直前にサーバーの最新と統合する（_syncKey）。opt.raw=true は統合済みの値をそのまま送る。
+  async _push(k,v,opt){
     if(!this.configured())return;
     if(typeof k!=='string'||!k.startsWith('ka_'))return; // alc35: 不正キーは記録しない
     this._dirtyKeys.add(k);
     this._saveDirtyKeys();
     const seq=(this._pushSeq[k]=(this._pushSeq[k]||0)+1); // alc38: このキーの何回目の送信か
     this._inflight[k]=(this._inflight[k]||0)+1;
+    const merge=JR.on&&JR.MERGE.indexOf(k)>=0&&!(opt&&opt.raw);
     // キューで順序保証
     this._pushQueue=this._pushQueue.then(async()=>{
-      let ctl=null,tm=null;
       try{
-        try{if(typeof AbortController!=='undefined'){ctl=new AbortController();tm=setTimeout(()=>{try{ctl.abort();}catch(_){}},this._pushTimeoutMs);}}catch(_){ctl=null;}
-        const res=await fetch(this._url+'/rest/v1/'+KV_TABLE,{
-          method:'POST',
-          headers:this._hdr(),
-          body:JSON.stringify({key:k,value:v}),
-          signal:ctl?ctl.signal:undefined
-        });
-        if(res.ok||res.status===201||res.status===200){
+        let ok;
+        if(merge){
+          if(this._pushSeq[k]!==seq)return; // 同じキーの新しい送信が後ろに控えている → そちらが最新の内容で送る（未送信の印は残る）
+          const r=await this._syncKey(k);
+          ok=(r==='ok'||r==='same');
+        }else ok=await this._post(k,v);
+        if(ok){
           this._recentlyFlushed.set(k,Date.now());
           // alc38: 同じキーの後の送信が控えている間は「未送信」のまま（後の送信が失敗したときに再送の対象から漏れないように）
           if(this._pushSeq[k]===seq){this._dirtyKeys.delete(k);this._saveDirtyKeys();}
           try{renderSyncPill();}catch(e){} // alc34: 送信完了を即時に表示へ反映
         }else{
-          console.warn('Supabase push failed:',k,'status:',res.status);
           this._dirtyKeys.add(k);this._saveDirtyKeys(); // alc38: 失敗したら必ず未送信に戻す
         }
       }catch(e){
         console.warn('Supabase push error:',k,e);
         try{this._dirtyKeys.add(k);this._saveDirtyKeys();}catch(_){} // alc38
       }finally{
-        if(tm)clearTimeout(tm);
         this._inflight[k]=Math.max(0,(this._inflight[k]||1)-1);
       }
     });
@@ -1754,14 +1876,22 @@ const DB={
       if(raw===null){this._dirtyKeys.delete(k);this._saveDirtyKeys();continue;} // alc35: 送るものが無いキーは未送信扱いにしない
       try{
         const seq0=this._pushSeq[k]||0;
-        let v=JSON.parse(raw);
-        v=await this._mergeBeforePush(k,v,raw); // ★衝突安全キーは push 前にリモートとマージ
-        if((this._pushSeq[k]||0)!==seq0||(this._inflight[k]||0)>0)continue; // alc38: マージ中に新しい操作の送信が始まった → 新しいほうに任せる（古いマージ結果で上書きしない）
-        const res=await fetch(this._url+'/rest/v1/'+KV_TABLE,{
-          method:'POST',
-          headers:this._hdr(),
-          body:JSON.stringify({key:k,value:v})
-        });
+        let res;
+        if(JR.on&&JR.MERGE.indexOf(k)>=0){
+          // alc46: 取得→統合→控えを反映→送信。取得できなければ送らない（古い手元のコピーで上書きしない。未送信のまま次回に再送）
+          const r=await this._syncKey(k,seq0);
+          if(r==='stale')continue; // alc38: 統合中に新しい操作の送信が始まった → 新しいほうに任せる
+          res={ok:(r==='ok'||r==='same'),status:(r==='ok'||r==='same')?200:0};
+        }else{
+          let v=JSON.parse(raw);
+          v=await this._mergeBeforePush(k,v,raw); // ★衝突安全キーは push 前にリモートとマージ
+          if((this._pushSeq[k]||0)!==seq0||(this._inflight[k]||0)>0)continue; // alc38: マージ中に新しい操作の送信が始まった → 新しいほうに任せる（古いマージ結果で上書きしない）
+          res=await fetch(this._url+'/rest/v1/'+KV_TABLE,{
+            method:'POST',
+            headers:this._hdr(),
+            body:JSON.stringify({key:k,value:v})
+          });
+        }
         if(res.ok||res.status===201||res.status===200){
           if((this._pushSeq[k]||0)===seq0)this._dirtyKeys.delete(k); // alc38: 送信中に新しい送信が積まれていれば未送信のまま
           else{ // alc38: この送信の最中に新しい操作の送信が始まった → 到着順が入れ替わっても最新が残るよう、端末の最新値をもう一度送る
@@ -1796,8 +1926,21 @@ const DB={
       const rows=await res.json();
       if(!Array.isArray(rows))return false;
       const now=Date.now();
+      try{JR.ingest(rows);const jv=rows.find(r=>r&&r.key==='kjv');if(jv)JR._verSeen=jv.value;}catch(e){console.warn('journal ingest failed',e);} // alc46: 全端末の控えを取り込む
+      const heal=[]; // alc46: 端末のほうがサーバーより進んでいたキー（あとで送り直して、サーバーの塊を復元する）
       rows.forEach(r=>{
         if(r.key==='ka_session')return;
+        if(typeof r.key==='string'&&r.key.slice(0,2)==='kj')return; // alc46: 控えの行は端末のキーとして保存しない
+        // alc46: 変更ログは和集合（端末どうしで上書きして消えていた）
+        if(r.key==='ka_audit'&&JR.on){
+          try{
+            const lraw=localStorage.getItem(LSK('ka_audit'));
+            const m=JR.merge('ka_audit',lraw?JSON.parse(lraw):[],Array.isArray(r.value)?r.value:[]);
+            localStorage.setItem(LSK('ka_audit'),JSON.stringify(m));
+            if(!JR.same('ka_audit',m,r.value))heal.push('ka_audit');
+          }catch(e){}
+          return;
+        }
         // ★★衝突安全なマージ対象キー（id/union マージ）は dirty/flushed でも必ずマージする。
         //   ここをスキップすると、他端末＝他の確認者の判定や他人の記録が反映されず、
         //   「確認者ごとに画面がバラバラ／確認済みが復活」といった不整合が起きる。
@@ -1807,7 +1950,8 @@ const DB={
             const remoteArr=Array.isArray(r.value)?r.value:[];
             const localRaw=localStorage.getItem(LSK('ka_alc_checks'));
             const localArr=localRaw?JSON.parse(localRaw):[];
-            const mergedA=alcMergeArrays(localArr,remoteArr);
+            let mergedA=alcMergeArrays(localArr,remoteArr);
+            try{mergedA=JR.applyOps('ka_alc_checks',mergedA);}catch(e){} // alc46: 他の端末の控え（判定など）を反映
             localStorage.setItem(LSK('ka_alc_checks'),JSON.stringify(mergedA));
             // ローカルの方が進んでいれば（他確認者の判定を含む）サーバへ再pushして全端末を収束
             if(_alcAhead(mergedA,remoteArr)){this._push('ka_alc_checks',mergedA);try{_alcBumpVer();}catch(e){}} // alc37: 変更番号も更新
@@ -1832,11 +1976,17 @@ const DB={
               try{merged=_kvMergeRaced(r.key,JSON.parse(lsAt[r.key]),localVal,r.value);repush=JSON.stringify(merged)!==localRaw;}
               catch(e2){merged=kvMergeForPull(r.key,r.value,localVal);}
             }
+            // alc46: 全端末の控えを反映（サーバーの塊から消えていた変更もここで戻る）。当日状態は「この端末が変えた人」だけ端末優先
+            if(JR.on){
+              if(r.key==='ka_today'){if(merged&&typeof merged==='object')Object.keys(JR.tdDirty).forEach(id=>{if(localVal&&localVal[id]!==undefined)merged[id]=localVal[id];});}
+              else merged=JR.applyOps(r.key,merged);
+            }
             localStorage.setItem(LSK(r.key),JSON.stringify(merged));
             // ★「本物の退勤を自動退勤/退勤なしから復元した」ときだけサーバへ再push（無駄な書き戻しを防ぐ）
             //   alc38: 送信と重なった回は、端末優先の値で他端末の変更を上書きしないよう、この再pushはしない（重なった回は repush で収束）
             if(r.key==='ka_records'&&this._recRealRestored&&!raced){this._push(r.key,merged);}
             else if(repush){this._push(r.key,merged);}
+            else if(JR.on&&(r.key==='ka_today'?Object.keys(JR.tdDirty).length>0:!JR.same(r.key,merged,r.value)))heal.push(r.key); // alc46
           }catch(e){localStorage.setItem(LSK(r.key),JSON.stringify(r.value));}
           return;
         }
@@ -1847,6 +1997,22 @@ const DB={
         if(flushedAt&&(now-flushedAt)<10000)return;
         localStorage.setItem(LSK(r.key),JSON.stringify(r.value));
       });
+      // alc46: サーバーにまだ行が無いキー（変更ログなど）も、控えを反映して送る
+      try{
+        if(JR.on){
+          const have=new Set(rows.map(r=>r&&r.key));
+          JR.MERGE.forEach(k=>{
+            if(have.has(k)||k==='ka_today')return;
+            const raw=localStorage.getItem(LSK(k));
+            const cur=raw?JSON.parse(raw):(JR.SPEC[k].map?{}:[]);
+            const next=JR.applyOps(k,raw?JSON.parse(raw):(JR.SPEC[k].map?{}:[]));
+            if(!JR.same(k,next,cur))localStorage.setItem(LSK(k),JSON.stringify(next));
+            if(JR.SPEC[k].map?Object.keys(next||{}).length:(next||[]).length)heal.push(k);
+          });
+          this._healSoon(heal);
+          JR._appliedPgen=JR.pgen; // 取り込んだ控えは、いま全キーへ反映した
+        }
+      }catch(e){console.warn('journal apply failed',e);}
       // 古い保護記録をクリア
       for(const[k,t] of this._recentlyFlushed){if(now-t>15000)this._recentlyFlushed.delete(k);}
       this._lastPullAt=Date.now(); // 最終同期時刻（自動退勤の安全判定に使用）
@@ -1866,6 +2032,387 @@ const DB={
     }catch(e){return false;}
   }
 };
+
+// ═══════════════════════════════════
+// alc46: 変更の控え（ジャーナル）— 端末間同期の根本対策
+// ═══════════════════════════════════
+/* これまでは「全員分のデータを1つの塊（ka_records など）で保存し、各端末が手元のコピーを丸ごと上書き送信」していたため、
+   古いコピーを持つ端末が送ると、その間に他の端末が入れた内容（出勤・酒気確認の判定・承認）がサーバーから消える／戻ることがあった。
+   対策:
+   ① 端末は「自分が変えた箇所だけ」の控え（op）を、自分専用の行（kjr.<端末ID>／古い分は kjo.<端末ID>）へ送る。
+      自分専用なので他の端末に上書きされない。小さいのでアプリをすぐ閉じても届きやすい（keepalive でも送れる）。
+   ② どの端末も、同期のたびに全端末の控えを読んで手元とサーバーの塊へ反映する（消えた変更を、誰の端末からでも復元できる）。
+   ③ 塊を送るときは必ず「取得 → 統合 → 控えを反映 → 送信」（丸ごと上書きをやめる）。取得できなければ送らない（未送信として再送）。
+   控えの反映は「変更前の値が今も同じなら変更後の値にする」（o→n）。その後に別の人が直した値は上書きしない。
+   既存データの形式は変えない（控えの行と端末内の kj_* だけ追加）。旧ビルドの端末は控えの行を読まないだけで動作は変わらない。 */
+const JR={
+  on:true,
+  RETAIN_MS:4*864e5,    // 送信済みの控えを残す期間（この間はどの端末からでも復元できる）
+  RECENT_MS:26*3600e3,  // 直近の行（kjr.）に入れる期間。古い分は kjo. へ移す（毎分の確認で読む量を小さくするため）
+  ZOMBIE_MS:8*864e5,    // これ以上更新のない端末の控えは読まない
+  HEAL_MIN_MS:300000,   // 同じキーの復元送信の間隔
+  MERGE:['ka_records','ka_visits','ka_leave_grants','ka_today','ka_accounts','ka_stores','ka_leave_requests','ka_fuel','ka_vehicle_req','ka_audit','ka_alc_checks'],
+  SPEC:{
+    ka_records:{c:'r',map:1,kf:function(e){return e&&e.date;}},
+    ka_visits:{c:'v',map:1,kf:function(e){return e&&e.date;}},
+    ka_leave_grants:{c:'g',map:1,kf:function(e){return e&&(e.grantDate||e.id||e.date);}},
+    ka_leave_requests:{c:'q',kf:function(e){return e&&e.id;}},
+    ka_accounts:{c:'a',kf:function(e){return e&&e.id;}},
+    ka_stores:{c:'s',kf:function(e){return e&&e.id;}},
+    ka_fuel:{c:'f',kf:function(e){return e&&e.id;}},
+    ka_vehicle_req:{c:'h',kf:function(e){return e&&e.id;}},
+    ka_audit:{c:'l',addOnly:1,kf:function(e){return e&&[e.ts||'',e.empName||'',e.type||'',e.date||'',e.msg||''].join('\u0001');}},
+    ka_alc_checks:{c:'c',whole:1,kf:function(e){return e&&e.id;}}
+  },
+  GUARD_F:['otStatus','earlyStatus','earlyApproved','earlyDismissed'],
+  dev:null,out:[],seq:0,lam:0,peers:{},shadow:{},tdDirty:{},delOK:false,gen:0,pgen:0,_appliedPgen:0,
+  _q:Promise.resolve(),_unsent:false,_verSeen:undefined,_pubT:null,_oldSig:null,_opsCache:null,_healAt:{},_busy:0,
+  clone(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v));},
+  // 並び順に左右されない文字列化（項目の順番が端末ごとに違っても同じ内容なら同じ文字列）
+  canon(v){
+    if(v===undefined||v===null)return 'null';
+    if(typeof v!=='object')return JSON.stringify(v);
+    if(Array.isArray(v))return '['+v.map(x=>JR.canon(x)).join(',')+']';
+    return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+JR.canon(v[k])).join(',')+'}';
+  },
+  eq(a,b){if(a===b)return true;if((a===undefined||a===null)&&(b===undefined||b===null))return true;if(a===undefined||a===null||b===undefined||b===null)return false;if(typeof a!=='object'&&typeof b!=='object')return a===b;return JR.canon(a)===JR.canon(b);},
+  _kf(sp,e){try{const k=sp.kf(e);return (k===undefined||k===null||k==='')?null:String(k);}catch(_){return null;}},
+  init(){
+    try{this.dev=localStorage.getItem('kj_dev');if(!this.dev){this.dev='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('kj_dev',this.dev);}}catch(e){this.dev=this.dev||('d'+Math.random().toString(36).slice(2,12));}
+    try{const o=JSON.parse(localStorage.getItem('kj_out')||'null');if(o&&Array.isArray(o.ops)){this.out=o.ops;this.seq=o.seq||0;this.lam=o.lam||0;this._unsent=!!o.unsent;this.tdDirty=(o.td&&typeof o.td==='object')?o.td:{};}}catch(e){}
+    try{if(localStorage.getItem('kj_off')==='1')this.on=false;}catch(e){}
+  },
+  save(){try{localStorage.setItem('kj_out',JSON.stringify({ops:this.out,seq:this.seq,lam:this.lam,unsent:this._unsent,td:this.tdDirty}));}catch(e){console.warn('journal save failed',e);}},
+  // メモリ上の現在値を「変更前の基準」として控える（読み込み直後・同期で入れ替えた直後に呼ぶ）
+  resync(keys){
+    const get={ka_records:()=>records,ka_visits:()=>visits,ka_leave_grants:()=>leaveGrants,ka_leave_requests:()=>leaveRequests,ka_accounts:()=>accounts,ka_stores:()=>stores,ka_fuel:()=>fuelLogs,ka_vehicle_req:()=>vehicleReqs,ka_audit:()=>auditLog,ka_today:()=>todayMap,ka_alc_checks:()=>alcChecks};
+    (keys||Object.keys(get)).forEach(k=>{try{const v=get[k]();if(k==='ka_alc_checks'){const m=new Map();(v||[]).forEach(c=>{if(c&&c.id)m.set(c.id,JSON.stringify(c));});this.shadow[k]=m;}else this.shadow[k]=JSON.stringify(v===undefined?null:v);}catch(e){}});
+  },
+  // S.set のたびに呼ぶ: 基準（shadow）との差分を控えにして送る
+  capture(k,v,raw){
+    if(!this.on)return;
+    if(k==='ka_today'){
+      const prev=this.shadow[k];
+      if(typeof prev==='string'){let o=null;try{o=JSON.parse(prev);}catch(e){}o=o||{};const n=v||{};
+        new Set([...Object.keys(o),...Object.keys(n)]).forEach(id=>{if(!JR.eq(o[id],n[id]))this.tdDirty[id]=1;});this.save();}
+      this.shadow[k]=raw;return;
+    }
+    const sp=this.SPEC[k];if(!sp||sp.whole)return;
+    const prev=this.shadow[k];this.shadow[k]=raw;
+    if(typeof prev!=='string'||prev===raw)return;
+    let o=null;try{o=JSON.parse(prev);}catch(e){return;}
+    let ops=[];try{ops=this.diff(k,o,v);}catch(e){console.warn('journal diff failed',k,e);return;}
+    this.record(ops);
+  },
+  // 酒気確認: 変わった記録を「全体の控え」として送る（統合は改訂番号 rev で行うため）
+  captureAlc(){
+    if(!this.on)return;
+    const sh=this.shadow.ka_alc_checks;if(!(sh instanceof Map)){this.resync(['ka_alc_checks']);return;}
+    const ops=[];
+    (alcChecks||[]).forEach(c=>{if(!c||!c.id)return;const s=JSON.stringify(c);if(sh.get(c.id)!==s){sh.set(c.id,s);ops.push({k:'c',d:c.id,w:JSON.parse(s)});}});
+    this.record(ops);
+  },
+  diff(k,o,n){
+    const sp=this.SPEC[k],ops=[];if(!sp)return ops;
+    const self=this;
+    const one=function(emp,oa,na){
+      oa=Array.isArray(oa)?oa:[];na=Array.isArray(na)?na:[];
+      if(oa.length===na.length&&JSON.stringify(oa)===JSON.stringify(na))return;
+      const om=new Map(),dup=new Set();
+      oa.forEach(e=>{const kk=self._kf(sp,e);if(kk===null)return;if(om.has(kk))dup.add(kk);om.set(kk,e);});
+      const seen=new Set();
+      na.forEach(e=>{const kk=self._kf(sp,e);if(kk===null||dup.has(kk))return;if(seen.has(kk)){dup.add(kk);return;}seen.add(kk);
+        const oe=om.get(kk);const base={k:sp.c,d:kk};if(emp!==null)base.e=emp;
+        if(!oe){base.a=self.clone(e);ops.push(base);return;}
+        if(sp.addOnly)return;
+        const f={};let any=false;
+        new Set([...Object.keys(oe),...Object.keys(e)]).forEach(fn=>{if(!JR.eq(oe[fn],e[fn])){const x={};if(oe[fn]!==undefined)x.o=oe[fn];if(e[fn]!==undefined)x.n=e[fn];f[fn]=x;any=true;}});
+        if(any){
+          base.f=self.clone(f);
+          // 残業・早出の承認状態を変える控えには、その時点の出退勤時刻を添える。反映するのは時刻が同じ記録だけ
+          // （承認の後で時刻が修正された記録に、古い承認を付け直さないため）
+          // 早出の承認は出勤時刻、残業の承認は出勤・退勤の両方（早出を承認した後に退勤するのは普通の流れなので、早出だけなら退勤時刻は見ない）
+          if(sp.c==='r'&&JR.GUARD_F.some(fn=>f[fn]!==undefined)){base.g={ci:oe.checkin===undefined?null:oe.checkin};if(f.otStatus!==undefined)base.g.co=oe.checkout===undefined?null:oe.checkout;}
+          ops.push(base);
+        }
+      });
+      if(self.delOK&&!sp.addOnly)om.forEach((oe,kk)=>{if(seen.has(kk)||dup.has(kk))return;const base={k:sp.c,d:kk,x:1,p:self.clone(oe)};if(emp!==null)base.e=emp;ops.push(base);});
+    };
+    if(sp.map){
+      o=(o&&typeof o==='object'&&!Array.isArray(o))?o:{};n=(n&&typeof n==='object'&&!Array.isArray(n))?n:{};
+      new Set([...Object.keys(o),...Object.keys(n)]).forEach(id=>{
+        if(o[id]!==undefined&&n[id]===undefined){if(self.delOK)ops.push({k:sp.c,e:id,xe:1});return;}
+        one(id,o[id],n[id]);
+      });
+    }else one(null,o,n);
+    // 同じ op の中で重複キーになった行は除く（どの行のことか決められないため）
+    return ops;
+  },
+  // 同じブラウザの別のタブが足した控えを取り込む（同じ端末IDを使うため、上書きで失わないように）
+  _reload(){
+    try{
+      const o=JSON.parse(localStorage.getItem('kj_out')||'null');
+      if(!o||!Array.isArray(o.ops)||(o.seq||0)<=this.seq)return;
+      const have=new Set(this.out.map(op=>op.i));
+      o.ops.forEach(op=>{if(op&&!have.has(op.i))this.out.push(op);});
+      this.out.sort((a,b)=>(a.i||0)-(b.i||0));
+      this.seq=o.seq||this.seq;if((o.lam||0)>this.lam)this.lam=o.lam;if(o.unsent)this._unsent=true;
+      this.gen++;this._opsCache=null;
+    }catch(e){}
+  },
+  record(ops){
+    if(!ops||!ops.length)return;
+    this._reload();
+    const now=Date.now();
+    ops.forEach(op=>{
+      op.i=++this.seq;op.n=++this.lam;op.t=now;
+      if(op.w)this.out=this.out.filter(x=>!(x.w&&x.k===op.k&&x.d===op.d)); // 同じ記録の古い「全体の控え」は不要
+      this.out.push(op);
+    });
+    this._unsent=true;this.gen++;this._opsCache=null;
+    this.prune();this.save();this.publishSoon();
+  },
+  prune(){
+    const now=Date.now();
+    this.out=this.out.filter(op=>!(op.s&&(now-(op.t||0))>this.RETAIN_MS));
+    if(this.out.length>4000)this.out=this.out.slice(this.out.length-4000);
+  },
+  publishSoon(){
+    if(!this.on||this._pubT)return;
+    this._pubT=setTimeout(()=>{this._pubT=null;this.publish();},120); // 続けて行う保存（記録・当日状態・酒気確認）を1回の送信にまとめる
+  },
+  _rows(){
+    const now=Date.now();this.prune();
+    const strip=op=>{const c=Object.assign({},op);delete c.s;return c;};
+    const rec=[],old=[];
+    this.out.forEach(op=>{((now-(op.t||0))<=this.RECENT_MS||!op.s)?rec.push(strip(op)):old.push(strip(op));});
+    const rows=[{key:'kjr.'+this.dev,value:{v:1,d:this.dev,at:now,lam:this.lam,ops:rec}}];
+    const osig=old.length+':'+(old.length?old[old.length-1].i:0);
+    if(osig!==this._oldSig)rows.push({key:'kjo.'+this.dev,value:{v:1,d:this.dev,at:now,lam:this.lam,ops:old}});
+    rows.push({key:'kjv',value:now+'.'+this.dev+'.'+this.seq});
+    return {rows,osig,seq:this.seq,ids:this.out.map(op=>op.i)};
+  },
+  publish(){
+    if(!this.on||typeof DB==='undefined'||!DB.configured()||!this.dev)return this._q;
+    this._busy++;
+    this._q=this._q.then(async()=>{
+      try{
+        this._reload();
+        if(!this._unsent)return;
+        const p=this._rows();
+        let res=await fetch(DB._url+'/rest/v1/'+KV_TABLE,{method:'POST',headers:DB._hdr(),body:JSON.stringify(p.rows)});
+        if(res&&!res.ok&&res.status>=400&&res.status<500&&res.status!==401&&res.status!==403&&res.status!==408&&res.status!==429){
+          // まとめて送る形式が受け付けられなかった場合は、従来と同じ1行ずつの形式で送る（番号 kjv は最後）
+          let allOk=true;
+          for(const row of p.rows){const r1=await fetch(DB._url+'/rest/v1/'+KV_TABLE,{method:'POST',headers:DB._hdr(),body:JSON.stringify(row)});if(!r1||!(r1.ok||r1.status===201||r1.status===200)){allOk=false;break;}}
+          res={ok:allOk,status:allOk?200:500};
+        }
+        if(res&&(res.ok||res.status===201||res.status===200)){
+          const sent=new Set(p.ids);this.out.forEach(op=>{if(sent.has(op.i))op.s=1;});
+          this._oldSig=p.osig;this._verSeenOwn=p.rows[p.rows.length-1].value;
+          if(this.seq===p.seq)this._unsent=false;else this.publishSoon();
+          this.save();
+        }else console.warn('journal push failed',res&&res.status);
+      }catch(e){console.warn('journal push error',e);}
+      finally{this._busy--;try{renderSyncPill();}catch(e){}}
+    });
+    return this._q;
+  },
+  // ページを離れる瞬間: 控えだけを keepalive で送る（塊は大きくて送れないことがあるため）
+  publishKeepalive(){
+    try{
+      if(!this.on||!this._unsent||!DB.configured())return;
+      const p=this._rows();const body=JSON.stringify(p.rows);
+      if(body.length>60000)return;
+      fetch(DB._url+'/rest/v1/'+KV_TABLE,{method:'POST',keepalive:true,headers:DB._hdr(),body}).catch(()=>{});
+    }catch(e){}
+  },
+  // 取得した行（kjr.* / kjo.*）を取り込む。新しい控えがあれば true
+  ingest(rows){
+    let changed=false;const codes=new Set();
+    (rows||[]).forEach(r=>{
+      if(!r||typeof r.key!=='string')return;
+      const kind=r.key.slice(0,4);if(kind!=='kjr.'&&kind!=='kjo.')return;
+      const dev=r.key.slice(4);if(!dev||dev===this.dev)return;
+      const v=r.value;if(!v||!Array.isArray(v.ops))return;
+      const p=this.peers[dev]||(this.peers[dev]={r:null,o:null});
+      const slot=kind==='kjr.'?'r':'o';
+      const sig=(v.at||0)+':'+v.ops.length+':'+(v.ops.length?v.ops[v.ops.length-1].i:0);
+      if(p[slot]&&p[slot].sig===sig)return;
+      const known=new Set();['r','o'].forEach(s=>{if(p[s])p[s].ops.forEach(op=>known.add(op.i));});
+      v.ops.forEach(op=>{if(op&&!known.has(op.i)){changed=true;if(op.k)codes.add(op.k);}});
+      p[slot]={at:v.at||0,sig,ops:v.ops.filter(op=>op&&typeof op==='object'&&op.k)};
+      if((v.lam||0)>this.lam)this.lam=v.lam;
+      v.ops.forEach(op=>{if(op&&(op.n||0)>this.lam)this.lam=op.n;});
+    });
+    if(changed){this.gen++;this.pgen++;this._opsCache=null;}
+    return {changed,codes};
+  },
+  // 全端末の控えを、作られた順（n → 端末 → 連番）に並べる
+  allOps(){
+    if(this._opsCache&&this._opsCache.gen===this.gen)return this._opsCache.by;
+    const now=Date.now(),all=[];
+    this.out.forEach(op=>all.push({op,dev:this.dev}));
+    Object.keys(this.peers).forEach(dev=>{
+      const p=this.peers[dev];const at=Math.max((p.r&&p.r.at)||0,(p.o&&p.o.at)||0);
+      if((now-at)>this.ZOMBIE_MS)return;
+      const seen=new Set();
+      ['o','r'].forEach(s=>{if(p[s])p[s].ops.forEach(op=>{if(seen.has(op.i))return;seen.add(op.i);all.push({op,dev});});});
+    });
+    all.sort((a,b)=>((a.op.n||0)-(b.op.n||0))||(a.dev<b.dev?-1:(a.dev>b.dev?1:0))||((a.op.i||0)-(b.op.i||0)));
+    const by={};all.forEach(x=>{(by[x.op.k]=by[x.op.k]||[]).push(x.op);});
+    this._opsCache={gen:this.gen,by};
+    return by;
+  },
+  // 削除の控えを反映してよいか。id で特定できるもの（アカウント・申請など。id は使い回されない）は常に削除。
+  // 日付で特定するもの（勤怠・訪問・付与）は、削除した時点と同じ内容のときだけ（削除の後に同じ日付で作り直された記録は消さない）
+  _delMatch(k,cur,p){
+    const sp=this.SPEC[k];
+    if(!sp.map||!p)return true;
+    if(JR.eq(cur,p))return true;
+    if(k==='ka_records')return JR.eq(cur.checkin,p.checkin)&&JR.eq(cur.checkout,p.checkout)&&JR.eq(cur.odometer,p.odometer);
+    return false;
+  },
+  // 値（サーバーの塊と統合した結果など）に、全端末の控えを反映する。val をその場で書き換えて返す
+  applyOps(k,val){
+    const sp=this.SPEC[k];if(!sp||!this.on)return val;
+    const ops=this.allOps()[sp.c];if(!ops||!ops.length)return val;
+    if(sp.map){if(!val||typeof val!=='object'||Array.isArray(val))val={};}else if(!Array.isArray(val))val=[];
+    const idx=new Map(),touched=new Set(),self=this;let added=false;this._applied=0;
+    // 書き換える前に、その1件だけ写しを作る（取得したサーバーの値や端末の元の値と同じ物を直接書き換えない＝あとで「違いがあるか」を正しく比べられる）
+    const fresh=new WeakSet();
+    const own=function(emp,m,key,cur){if(fresh.has(cur))return cur;const c=Object.assign({},cur);const a=arrOf(emp,false);const i=a?a.indexOf(cur):-1;if(i>=0)a[i]=c;m.set(key,c);fresh.add(c);return c;};
+    const arrOf=function(emp,create){if(!sp.map)return val;if(Array.isArray(val[emp]))return val[emp];if(create){val[emp]=[];return val[emp];}return null;};
+    const mapOf=function(emp,create){const kk=emp===null?'':emp;let m=idx.get(kk);if(!m){const a=arrOf(emp,create);if(!a)return null;m=new Map();a.forEach(e=>{const key=self._kf(sp,e);if(key!==null&&!m.has(key))m.set(key,e);});idx.set(kk,m);}return m;};
+    ops.forEach(op=>{
+      try{
+        const emp=sp.map?(op.e===undefined?null:op.e):null;
+        if(sp.map&&emp===null)return;
+        if(op.xe){if(val[emp]!==undefined){delete val[emp];idx.delete(emp);self._applied++;}return;}
+        if(op.xb){
+          Object.keys(val).forEach(id=>{const a=val[id];if(!Array.isArray(a))return;const keep=(op.keep&&op.keep[id])||null;const na=a.filter(e=>!e||!e.date||e.date>=op.xb||e.date===keep);if(na.length!==a.length){val[id]=na;idx.delete(id);self._applied++;}});
+          return;
+        }
+        if(op.x){
+          const m=mapOf(emp,false);if(!m)return;const cur=m.get(op.d);if(!cur)return;
+          if(self._delMatch(k,cur,op.p)){const a=arrOf(emp,false);const i=a.indexOf(cur);if(i>=0)a.splice(i,1);m.delete(op.d);self._applied++;}
+          return;
+        }
+        if(op.w){
+          const m=mapOf(emp,true),cur=m.get(op.d);
+          if(!cur){const c=self.clone(op.w);arrOf(emp,true).push(c);m.set(op.d,c);added=true;self._applied++;}
+          else if(self._pick(k,op.w,cur)){const a=arrOf(emp,false);const i=a.indexOf(cur);const c=self.clone(op.w);if(i>=0)a[i]=c;m.set(op.d,c);self._applied++;}
+          return;
+        }
+        if(op.a){
+          const m=mapOf(emp,true),cur=m.get(op.d);
+          if(!cur){const c=self.clone(op.a);fresh.add(c);arrOf(emp,true).push(c);m.set(op.d,c);touched.add(emp);added=true;self._applied++;}
+          else if(!sp.addOnly){let c=cur;Object.keys(op.a).forEach(fn=>{if((c[fn]===undefined||c[fn]===null)&&op.a[fn]!==undefined&&op.a[fn]!==null){c=own(emp,m,op.d,c);c[fn]=self.clone(op.a[fn]);self._applied++;}});}
+          return;
+        }
+        if(op.f){
+          const m=mapOf(emp,false);if(!m)return;let cur=m.get(op.d);if(!cur)return;
+          if(op.g&&!(JR.eq(cur.checkin,op.g.ci)&&(!('co' in op.g)||JR.eq(cur.checkout,op.g.co))))return;
+          // 1回の保存で変えた項目はひとまとまり（例: 退勤時刻と勤務時間・残業分）。すべての項目が「変更前の値のまま」か「既に変更後の値」のときだけ反映し、
+          // 1つでも別の値になっていたら（＝その後に誰かが直した）全体を見送る。項目の一部だけ反映して中身がちぐはぐになるのを防ぐ
+          const fns=Object.keys(op.f);let need=false,okAll=true;
+          for(const fn of fns){const x=op.f[fn]||{};if(JR.eq(cur[fn],x.n))continue;if(JR.eq(cur[fn],x.o)){need=true;continue;}okAll=false;break;}
+          if(!okAll||!need)return;
+          cur=own(emp,m,op.d,cur);self._applied++;
+          fns.forEach(fn=>{const x=op.f[fn]||{};if(x.n===undefined)delete cur[fn];else cur[fn]=self.clone(x.n);});
+          // 早出の承認と退勤が、お互いを知らない端末で別々に行われた場合だけ、残業(分)を計算し直す
+          // （退勤した端末は早出の承認を知らずに計算し、承認した端末は退勤を知らないため、どちらの値にも承認済みの早出が入っていない）
+          if(k==='ka_records'&&cur.checkin&&cur.checkout&&((op.f.earlyApproved!==undefined&&op.f.overtimeMinutes===undefined)||(op.f.checkout!==undefined&&cur.earlyApproved===true))){try{_recalcOTStored(cur,emp);}catch(e){}}
+        }
+      }catch(e){}
+    });
+    if(k==='ka_records'||k==='ka_visits')touched.forEach(id=>{if(Array.isArray(val[id]))val[id].sort((a,b)=>((b&&b.date)||'').localeCompare((a&&a.date)||''));});
+    if(k==='ka_audit'&&added)val.sort((a,b)=>((b&&b.ts)||'').localeCompare((a&&a.ts)||''));
+    return val;
+  },
+  _pick(k,cand,cur){
+    if(k==='ka_alc_checks')return _alcWins(cand,cur);
+    return ((cand&&cand.rev)||0)>((cur&&cur.rev)||0);
+  },
+  // 変更ログの和集合（同じ1件は1つに。新しい順）
+  auditUnion(a,b){
+    const sp=this.SPEC.ka_audit,m=new Map();
+    (Array.isArray(b)?b:[]).forEach(e=>{const kk=this._kf(sp,e);if(kk!==null&&!m.has(kk))m.set(kk,e);});
+    (Array.isArray(a)?a:[]).forEach(e=>{const kk=this._kf(sp,e);if(kk!==null&&!m.has(kk))m.set(kk,e);});
+    return [...m.values()].sort((x,y)=>((y&&y.ts)||'').localeCompare((x&&x.ts)||''));
+  },
+  // 端末の値とサーバーの値を統合し、控えを反映する（送信前・取り込み時の共通処理）
+  merge(k,local,remote){
+    let m;
+    if(k==='ka_alc_checks'){
+      m=alcMergeArrays(Array.isArray(local)?local:[],Array.isArray(remote)?remote:[]);
+      if(typeof _alcPruneCut!=='undefined'&&_alcPruneCut)m=m.filter(c=>!(c.date&&c.date<_alcPruneCut));
+    }else if(k==='ka_audit'){m=this.auditUnion(local,remote);}
+    else if(k==='ka_today'){
+      m=Object.assign({},(remote&&typeof remote==='object')?remote:{});
+      Object.keys(this.tdDirty).forEach(id=>{if(local&&local[id]!==undefined)m[id]=local[id];else delete m[id];});
+      return m;
+    }else m=kvMergeForPull(k,local,remote);
+    return this.applyOps(k,m);
+  },
+  // 並び順・項目順の違いを無視して同じ内容か（null と未設定は同じ扱い）。量が多いので文字列を作らず項目ごとに比べる
+  _eqEntry(x,y){
+    if(x===y)return true;
+    if(!x||!y||typeof x!=='object'||typeof y!=='object')return JR.eq(x,y);
+    let nx=0,ny=0;
+    for(const kk in x){const v=x[kk];if(v===undefined||v===null)continue;nx++;const w=y[kk];if(v===w)continue;if(w===undefined||w===null)return false;if(typeof v!=='object'||typeof w!=='object')return false;if(JR.canon(v)!==JR.canon(w))return false;}
+    for(const kk in y){const w=y[kk];if(w!==undefined&&w!==null)ny++;}
+    return nx===ny;
+  },
+  same(k,a,b){
+    const sp=this.SPEC[k];
+    try{
+      if(k==='ka_today'||!sp)return JR.canon(a)===JR.canon(b);
+      const self=this;
+      const cmp=function(x,y){
+        x=Array.isArray(x)?x:[];y=Array.isArray(y)?y:[];
+        if(x.length!==y.length)return false;
+        const m=new Map();let dupOrNoKey=false;
+        y.forEach(e=>{const kk=self._kf(sp,e);if(kk===null||m.has(kk))dupOrNoKey=true;else m.set(kk,e);});
+        if(dupOrNoKey){ // キーの無い行・重複キーがあるときは、並べ替えた文字列で比べる（まれ）
+          const sg=arr=>arr.map(e=>JR.canon(e)).sort().join('\u0001');return sg(x)===sg(y);
+        }
+        for(const e of x){const kk=self._kf(sp,e);if(kk===null)return false;const o=m.get(kk);if(!o||!self._eqEntry(e,o))return false;m.delete(kk);}
+        return m.size===0;
+      };
+      if(!sp.map)return cmp(a,b);
+      const ia=Object.keys(a||{}).filter(id=>Array.isArray(a[id])&&a[id].length),ib=Object.keys(b||{}).filter(id=>Array.isArray(b[id])&&b[id].length);
+      if(ia.length!==ib.length)return false;
+      for(const id of ia){if(!b||!Array.isArray(b[id]))return false;if(!cmp(a[id],b[id]))return false;}
+      return true;
+    }catch(e){return false;}
+  },
+  // 取り込んだ控えを、端末に保存してある各キーへ反映する（サーバーの塊は取りに行かない＝毎分の軽い確認用）。変わったキーを返す
+  applyToLocal(){
+    const changed=[],by=this.allOps();
+    this.MERGE.forEach(k=>{
+      if(k==='ka_today')return;
+      const sp=this.SPEC[k];if(!by[sp.c]||!by[sp.c].length)return; // このキーの控えが無ければ読まない
+      try{
+        const raw=localStorage.getItem(LSK(k));
+        const next=this.applyOps(k,raw?JSON.parse(raw):(sp.map?{}:[]));
+        if(this._applied>0){localStorage.setItem(LSK(k),JSON.stringify(next));changed.push(k);}
+      }catch(e){console.warn('journal apply failed',k,e);}
+    });
+    return changed;
+  },
+  // 削除は「削除の操作をした場面」でだけ控えにする（同期のずれで記録が無いように見えただけのときに、消す控えを作らないため）
+  withDel(fn){const prev=this.delOK;this.delOK=true;try{return fn();}finally{this.delOK=prev;}},
+  // データ整理（古い月の一括削除）は1件の控えにまとめる
+  archive(cutoff,keepMap,keys){
+    if(!this.on)return;
+    const ops=[];(keys||['ka_records','ka_visits']).forEach(k=>{const sp=this.SPEC[k];const op={k:sp.c,xb:cutoff,e:'*'};if(k==='ka_records')op.keep=keepMap||{};ops.push(op);});
+    this.record(ops);
+  },
+  idle(){return this._q;}
+};
+// 送信・控えの待ち行列がすべて片付くのを待つ（テスト・診断用）
+function _syncIdle(){return Promise.all([DB._pushQueue,JR._q,(typeof _alcSyncQueue!=='undefined')?_alcSyncQueue:null]);}
 
 // ═══════════════════════════════════
 // STATE
@@ -2163,9 +2710,9 @@ function deleteStore(id){
       delete records[a.id];delete visits[a.id];delete todayMap[a.id];delete leaveGrants[a.id];
       leaveRequests=leaveRequests.filter(r=>r.empId!==a.id);
     }
-    accounts=accounts.filter(a=>a.storeId!==id);S.set('ka_accounts',accounts);
-    S.set('ka_records',records);S.set('ka_visits',visits);S.set('ka_today',todayMap);S.set('ka_leave_grants',leaveGrants);S.set('ka_leave_requests',leaveRequests);
-    stores=stores.filter(s=>s.id!==id);S.set('ka_stores',stores);
+    accounts=accounts.filter(a=>a.storeId!==id);
+    stores=stores.filter(s=>s.id!==id);
+    JR.withDel(()=>{S.set('ka_accounts',accounts);S.set('ka_records',records);S.set('ka_visits',visits);S.set('ka_today',todayMap);S.set('ka_leave_grants',leaveGrants);S.set('ka_leave_requests',leaveRequests);S.set('ka_stores',stores);}); // alc46
     renderExecScreen();showToast('🗑 '+st.name+' を削除しました');
   },'削除する');
 }
@@ -2277,6 +2824,14 @@ function checkPendingAutoCheckout(){
   allTargets.forEach(e=>{
     const isSelf = e.id===session?.id;
     if(!isSelf && !freshlyPulled) return; // 未同期時は他人の自動退勤をスキップ（表示上は「退勤未打刻」のまま残す）
+    // alc46: 自分の記録も、同じアカウントを別の端末で使っていると自端末が最新とは限らない
+    //   （別の端末で退勤済みの日を、古い端末が「退勤忘れ・自動退勤」にして酒気確認まで作っていた）。
+    //   サーバーにつながる構成では、自分の分も最新を取り込めた直後だけ処理し、取り込めていなければ取り込みを促して次回に回す。
+    if(isSelf && !freshlyPulled && DB.configured()){
+      const _tdS=todayMap[e.id]||{};
+      if((_tdS.checkinDate&&_tdS.checkinDate<today&&_tdS.checkinTime&&!_tdS.checkoutTime)||(records[e.id]||[]).some(r=>r.checkin&&!r.checkout&&r.date<today&&!r.autoCheckout))_selfAutoCoPending=true;
+      return;
+    }
     const td=todayMap[e.id]||{};
     // ── todayMapベースの自動退勤 ──
     if(td.checkinDate){
@@ -2316,6 +2871,7 @@ function checkPendingAutoCheckout(){
     }
   });
   S.set('ka_today',todayMap);
+  if(_selfAutoCoPending){_selfAutoCoPending=false;try{softSync();}catch(e){}} // alc46
 }
 // 自動退勤後のUI更新ヘルパー
 function _updateAutoCheckoutUI(role,checkinTime,autoTime){
@@ -2753,7 +3309,7 @@ async function submitVisitConfirm(){
   try{
     const ap=_collectApplyInputs(); if(!ap.ok){showToast(ap.msg);return;} // alc34: 残業・早出の申請は送信前に必須
     _vcSending(true);
-    if(_pendingCheckout){const pc=_pendingCheckout;_pendingCheckout=null;pc.viaVisit=true;pc.otApply=ap.otApply;pc.earlyApply=ap.earlyApply;pc.odoEnd=ap.odoEnd;await _alcCommit(pc);}
+    if(_pendingCheckout){const pc=_pendingCheckout;_pendingCheckout=null;pc.viaVisit=true;pc.otApply=ap.otApply;pc.earlyApply=ap.earlyApply;pc.odoEnd=ap.odoEnd;if((await _alcCommit(pc))===false){closeVisitConfirmModal();return;}}
     if(getAdminFeatures().visits===false){closeVisitConfirmModal();showToast('✅ 送信しました（退勤・写真）');return;}
     const dk=todayKey();
     const g=id=>Math.max(0,parseFloat(document.getElementById(id)?.value)||0);
@@ -2775,7 +3331,7 @@ async function skipVisitConfirm(){
   try{
     const ap=_collectApplyInputs(); if(!ap.ok){showToast(ap.msg);return;} // alc34: 訪問を後回しにしても申請は必須
     _vcSending(true);
-    if(_pendingCheckout){const pc=_pendingCheckout;_pendingCheckout=null;pc.viaVisit=true;pc.otApply=ap.otApply;pc.earlyApply=ap.earlyApply;pc.odoEnd=ap.odoEnd;await _alcCommit(pc);}
+    if(_pendingCheckout){const pc=_pendingCheckout;_pendingCheckout=null;pc.viaVisit=true;pc.otApply=ap.otApply;pc.earlyApply=ap.earlyApply;pc.odoEnd=ap.odoEnd;if((await _alcCommit(pc))===false){closeVisitConfirmModal();return;}}
     closeVisitConfirmModal();
     showToast('✅ 退勤を送信しました（訪問実績は後で入力できます）');
   }finally{_vcSending(false);setTimeout(()=>_actionGuard.delete('visitSubmit'),1000);}
@@ -3093,7 +3649,7 @@ function addNewRecord(){
 }
 function deleteEditRecord(i){
   const empId=session.id;
-  const r=records[empId][i];
+  const r=(records[empId]||[])[_ixFind('edit',records[empId]||[],i)]; // alc46
   if(!r)return;
   if(isMonthLocked(r.date.slice(0,7),empId)){showToast('🔒 この月はロックされています');return;}
   // 削除時は日付+出勤時刻で特定（sync後にインデックスがずれる対策）
@@ -3103,7 +3659,7 @@ function deleteEditRecord(i){
     if(actualIdx<0){showToast('⚠ 対象記録が見つかりません（再読み込みしてください）');return;}
     addALog('delete',delDate,'勤怠記録を削除（出勤:'+(delCi||'-')+' 退勤:'+(records[empId][actualIdx].checkout||'-')+' ）');
     records[empId].splice(actualIdx,1);
-    S.set('ka_records',records);
+    JR.withDel(()=>S.set('ka_records',records)); // alc46
     renderEditList();
     showToast('🗑 削除しました');
   },'削除する');
@@ -3137,7 +3693,7 @@ function aAddNewRecord(){
 }
 function aDeleteEditRecord(i){
   const empId=session.id;
-  const r=records[empId][i];
+  const r=(records[empId]||[])[_ixFind('editA',records[empId]||[],i)]; // alc46
   if(!r)return;
   if(isMonthLocked(r.date.slice(0,7),empId)){showToast('🔒 この月はロックされています');return;}
   const delDate=r.date,delCi=r.checkin;
@@ -3146,7 +3702,7 @@ function aDeleteEditRecord(i){
     if(actualIdx<0){showToast('⚠ 対象記録が見つかりません（再読み込みしてください）');return;}
     addALog('delete',delDate,'勤怠記録を削除（出勤:'+(delCi||'-')+' 退勤:'+(records[empId][actualIdx].checkout||'-')+' ）');
     records[empId].splice(actualIdx,1);
-    S.set('ka_records',records);
+    JR.withDel(()=>S.set('ka_records',records)); // alc46
     renderEditListA();
     showToast('🗑 削除しました');
   },'削除する');
@@ -4024,7 +4580,7 @@ function renderRecords(){
   const sFeat=getAdminFeatures();
   const sKintai=sFeat.kintai!==false,sOdo=sFeat.odo!==false;
   list.innerHTML=recs.map(r=>{
-    const globalIdx=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);
+    const globalIdx=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);_ixNote('rec',globalIdx,r);
     const isOdoOnly=!r.checkin&&!r.checkout&&r.odometer!=null;
     const isHolidayVehicle=isOdoOnly&&sKintai;
     const missCO=sKintai&&r.checkin&&!r.checkout&&!isOdoOnly&&r.date!==todayKey();
@@ -4046,11 +4602,17 @@ function renderRecords(){
   }).join('');
 }
 function deleteRecord(i){
-  const r=records[session.id][i];
-  if(r&&isMonthLocked(r.date.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  // alc46: 描画した後に同期で記録が増減していても、押した行の日付の記録だけを削除する
+  const arr=records[session.id]||[];
+  const r=arr[_ixFind('rec',arr,i)];
+  if(!r){showToast('⚠ 対象の記録が見つかりません（一覧を更新しました）');try{renderRecords();}catch(e){}return;}
+  if(isMonthLocked(r.date.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  const delDate=r.date;
   confirmAction('この記録を削除しますか？', ()=>{
-    addALog('delete',records[session.id][i].date,'記録を削除しました');
-    records[session.id].splice(i,1);S.set('ka_records',records);renderRecords();showToast('🗑 削除しました');
+    const a2=records[session.id]||[];const j=a2.findIndex(x=>x&&x.date===delDate);
+    if(j<0){showToast('⚠ 対象記録が見つかりません（再読み込みしてください）');return;}
+    addALog('delete',delDate,'記録を削除しました');
+    a2.splice(j,1);JR.withDel(()=>S.set('ka_records',records));renderRecords();showToast('🗑 削除しました');
   },'削除する');
 }
 
@@ -4074,7 +4636,7 @@ function renderEditList(){
   const eFeat=getAdminFeatures();
   const eShowK=eFeat.kintai!==false,eShowO=eFeat.odo!==false;
   list.innerHTML=monthRecs.map(r=>{
-    const i=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);
+    const i=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);_ixNote('edit',i,r);
     const isOdoOnly=!r.checkin&&!r.checkout&&r.odometer!=null;
     const isHolidayVehicle=isOdoOnly&&eShowK;
     const missCO=eShowK&&r.checkin&&!r.checkout&&!isOdoOnly&&r.date!==todayKey();
@@ -4105,7 +4667,8 @@ function renderEditList(){
   renderAuditLog();
 }
 function saveEdit(i){
-  const empId=session.id,recs=records[empId],r=recs[i];
+  const empId=session.id,recs=records[empId]||[],r=recs[_ixFind('edit',recs,i)]; // alc46: 描画時の日付で引き直す（同期で並びが変わっても別の日を修正しない）
+  if(!r){showToast('⚠ 対象の記録が見つかりません（一覧を更新しました）');try{renderEditList();}catch(e){}return;}
   if(isMonthLocked(r.date.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
   const newCi=document.getElementById(`e_ci_${i}`).value||null,newCo=document.getElementById(`e_co_${i}`).value||null;
   const newOdStr=document.getElementById(`e_od_${i}`).value,newHl=document.getElementById(`e_hl_${i}`).value;
@@ -4444,7 +5007,7 @@ function deleteEmp(id){
     delete records[id];delete visits[id];delete todayMap[id];delete leaveGrants[id];
     leaveRequests=leaveRequests.filter(r=>r.empId!==id);
     accounts=accounts.filter(a=>a.id!==id);
-    S.set('ka_accounts',accounts);S.set('ka_records',records);S.set('ka_visits',visits);S.set('ka_today',todayMap);S.set('ka_leave_grants',leaveGrants);S.set('ka_leave_requests',leaveRequests);
+    JR.withDel(()=>{S.set('ka_accounts',accounts);S.set('ka_records',records);S.set('ka_visits',visits);S.set('ka_today',todayMap);S.set('ka_leave_grants',leaveGrants);S.set('ka_leave_requests',leaveRequests);}); // alc46
     renderEmpMgmt();renderAdmin();showToast(`🗑 ${e.name} を削除しました`);
   },'削除する');
 }
@@ -4532,6 +5095,7 @@ function executeArchive(){
   // Step 1: バックアップを先にダウンロード
   downloadFullBackup();
   // Step 2: 各従業員のrecordsをアーカイブ（ODOチェーン保全）
+  const _keepOdo={};
   for(const empId in records){
     const recs=records[empId];if(!recs)continue;
     // 削除対象の中で最新のODOレコードを見つけて保全
@@ -4543,6 +5107,7 @@ function executeArchive(){
       // oldRecsはDESCソートされている想定（recsがDESCのため）
       if(!odoSaved&&r.odometer!=null){
         keepRecs.push(r);
+        _keepOdo[empId]=r.date; // alc46: 他の端末でも同じ1件を残す
         odoSaved=true;
         break;
       }
@@ -4556,6 +5121,7 @@ function executeArchive(){
     visits[empId]=viss.filter(v=>v.date>=cutoff);
   }
   // Step 4: 保存＋同期
+  try{JR.archive(cutoff,_keepOdo);}catch(e){console.warn('journal archive failed',e);} // alc46: 一括削除は1件の控えにまとめる（送信前の統合で古い月が復活しないように）
   S.set('ka_records',records);
   S.set('ka_visits',visits);
   // alc39: 勤続（11日未満の月を除く数え方）で、記録を消した期間を「記録なし＝数える」と扱えるよう、整理した日付を残す
@@ -5456,10 +6022,17 @@ function _alcWriteLocal(){try{localStorage.setItem(LSK('ka_alc_checks'),JSON.str
 // 状態の進み具合ランク（確認済み ok/ng=2 ＞ 電話確認待ち nophoto=1 ＞ 未確認 pending=0）
 function _alcRank(c){const s=c&&c.status;return(s==='ok'||s==='ng')?2:(s==='nophoto'?1:0);}
 // c が ex より「新しい／進んでいる」なら true（＝c を採用）。alcMergeArrays と _alcAhead で同じ判定を使う。
+// alc46: 「4日経過の自動承認」か／人が判定した記録か
+function _alcIsAuto(c){return !!(c&&c.status==='ok'&&typeof c.method==='string'&&c.method.indexOf('自動承認')>=0);}
+function _alcIsManual(c){return !!(c&&(c.status==='ok'||c.status==='ng')&&!_alcIsAuto(c));}
 function _alcWins(c,ex){
   if(!c||!c.id)return false;
   if(!ex)return true;
   const ra=ex.rev||0, rb=c.rev||0;            // ① 改訂番号(rev)＝状態変更のたびに +1。時計ズレに強い。
+  // alc46: 人が判定した記録は、4日経過の自動承認に負けない（判定がサーバーに届く前に、別の端末が自動承認していた場合）。
+  //   改訂番号の差が2以上あるとき（＝判定を取り消した後の自動承認）だけは、新しい自動承認を採用する。
+  if(_alcIsManual(c)&&_alcIsAuto(ex)&&(ra-rb)<=1)return true;
+  if(_alcIsAuto(c)&&_alcIsManual(ex)&&(rb-ra)<=1)return false;
   if(rb!==ra)return rb>ra;
   const ka=_alcRank(ex), kb=_alcRank(c);      // ② rev同値 → 進んだ状態(確認済み)を優先（確認が巻き戻らない）
   if(kb!==ka)return kb>ka;
@@ -5603,20 +6176,35 @@ async function _alcFetchVer(){
   if(!DB.configured())return null;
   try{const v=await DB._fetchKeyValue('ka_alc_ver');return (v==null)?null:v;}catch(e){return null;}
 }
-function _alcBumpVer(){const v=Date.now();_alcVerSeen=v;try{S.set('ka_alc_ver',v);}catch(e){}return v;} // S.set＝端末保存＋サーバー送信（未送信なら自動再送の対象）
+function _alcBumpVer(){const v=JR.on?('j'+Date.now()+'.'+Math.random().toString(36).slice(2,6)):Date.now();_alcVerSeen=v;try{S.set('ka_alc_ver',v);}catch(e){}return v;} // S.set＝端末保存＋サーバー送信（未送信なら自動再送の対象）
 // 画面状態の指紋（id:status:rev）。変化がないときは再描画しない（開いている履歴の折りたたみを閉じないため）
 function _alcSig(){try{return (alcChecks||[]).map(c=>c.id+':'+c.status+':'+(c.rev||0)).join('|');}catch(e){return '';}}
+let _alcSaveSeq=0;
 function saveAlcChecks(){
   _alcWriteLocal(); // まずローカルへ即時反映（UIの一貫性確保）
+  try{JR.captureAlc();}catch(e){console.warn('journal capture failed',e);} // alc46: 変えた記録の控えを先に送る（小さいので、一覧の送信より先に確実に届く）
   if(!DB.configured())return _alcSyncQueue;
+  const _mySave=++_alcSaveSeq;
   _alcSyncQueue=_alcSyncQueue.then(async()=>{
-    const remote=await alcFetchRemote();
+    // alc46: 続けて判定したときなど、後ろに新しい保存が控えていれば、一覧（数百KB）の取得・送信はそちらにまとめる（判定の内容は控えで送信済み）
+    if(_mySave!==_alcSaveSeq)return;
+    const _fr=await alcFetchRemoteEx();
+    if(!_fr.ok){
+      // alc46: サーバーの一覧を取得できなかったら送らない（古い手元の一覧で丸ごと上書きして、他の人の確認や記録を消していた）。
+      //   変えた内容は控えで送信済み。一覧は未送信として自動で再送する（取得→統合→送信）
+      DB._markDirty('ka_alc_checks');
+      try{renderSyncPill();}catch(e){}
+      return;
+    }
+    const remote=_fr.value;
     if(remote){
       alcChecks=alcMergeArrays(alcChecks,remote); // 自分の変更とリモートをid単位で統合
+      try{alcChecks=JR.applyOps('ka_alc_checks',alcChecks);}catch(e){} // alc46: 他の端末の控えも反映
       if(_alcPruneCut)alcChecks=alcChecks.filter(c=>!(c.date&&c.date<_alcPruneCut)); // 整理中はマージで古い記録を復活させない
+      try{JR.resync(['ka_alc_checks']);}catch(e){}
       _alcWriteLocal();
     }
-    await DB._push('ka_alc_checks',alcChecks); // MERGE済み配列を同期（他端末の確認結果を保持）
+    await DB._push('ka_alc_checks',alcChecks,{raw:true}); // MERGE済み配列を同期（他端末の確認結果を保持）
     const myVer=_alcBumpVer();
     _alcLastFull=Date.now();
     if(typeof renderAlcQueue==='function')renderAlcQueue();
@@ -5632,14 +6220,31 @@ function saveAlcChecks(){
         const rem2=await alcFetchRemote();
         if(rem2){
           let m=alcMergeArrays(alcChecks,rem2);
+          try{m=JR.applyOps('ka_alc_checks',m);}catch(e){}
           if(_alcPruneCut)m=m.filter(c=>!(c.date&&c.date<_alcPruneCut));
           const ahead=_alcAhead(m,rem2);
-          alcChecks=m;_alcWriteLocal();_alcLastFull=Date.now();
-          if(ahead){await DB._push('ka_alc_checks',alcChecks);_alcBumpVer();}
+          alcChecks=m;try{JR.resync(['ka_alc_checks']);}catch(e){}_alcWriteLocal();_alcLastFull=Date.now();
+          if(ahead){await DB._push('ka_alc_checks',alcChecks,{raw:true});_alcBumpVer();}
           else{_alcVerSeen=v;}
           if(typeof renderAlcQueue==='function')renderAlcQueue();
           if(typeof updateAlcBadge==='function')updateAlcBadge();
           if(typeof renderAlcStatusSelf==='function')renderAlcStatusSelf();
+        }
+      }else if(JR.on){
+        // alc46: 番号が自分のまま＝自分の送信が最後。取得してから送るまでの間に他の端末が入れた変更（判定など）を
+        //   上書きしていないか、直近の控えで確かめ、足りなければ統合して送り直す
+        const jr=await DB._fetchRows('key=like.kjr.*',8000);
+        if(jr.ok){
+          JR.ingest(jr.rows);
+          const sig0=_alcSig();
+          const m2=JR.applyOps('ka_alc_checks',alcChecks.slice());
+          if(m2.map(c=>c.id+':'+c.status+':'+(c.rev||0)).join('|')!==sig0){
+            alcChecks=m2;try{JR.resync(['ka_alc_checks']);}catch(e){}_alcWriteLocal();_alcLastFull=Date.now();
+            await DB._push('ka_alc_checks',alcChecks);_alcBumpVer();
+            if(typeof renderAlcQueue==='function')renderAlcQueue();
+            if(typeof updateAlcBadge==='function')updateAlcBadge();
+            if(typeof renderAlcStatusSelf==='function')renderAlcStatusSelf();
+          }
         }
       }
     }catch(e){console.warn('alc verify failed',e);}
@@ -5664,9 +6269,10 @@ async function alcRefresh(opts){
       const remote=await Promise.race([alcFetchRemote(),timeout(opts.timeoutMs||8000)]);
       if(!remote)return false;
       let m=alcMergeArrays(alcChecks,remote);
+      try{m=JR.applyOps('ka_alc_checks',m);}catch(e){}
       if(_alcPruneCut)m=m.filter(c=>!(c.date&&c.date<_alcPruneCut));
       const ahead=_alcAhead(m,remote);
-      alcChecks=m;_alcWriteLocal();_alcLastFull=Date.now();
+      alcChecks=m;try{JR.resync(['ka_alc_checks']);}catch(e){}_alcWriteLocal();_alcLastFull=Date.now();
       if(v!=null)_alcVerSeen=v;
       if(ahead){DB._push('ka_alc_checks',alcChecks);_alcBumpVer();} // 自端末の方が進んでいれば他端末へ届ける
       return true;
@@ -5688,6 +6294,9 @@ async function alcRefreshBtn(btn){
 }
 // 未承認の酒気確認を「確認日から4日経過」で店舗の運転管理者名義で自動承認し写真削除
 function autoApproveStaleAlcChecks(){
+  // alc46: サーバーの最新を取り込めた直後だけ実行する（古い手元の一覧では「人が確認済み」の記録も未確認に見えるため、
+  //   同期に失敗した端末や数日ぶりに開いた端末が、確認済みの記録を自動承認で上書きしていた）
+  if(DB.configured()&&!(DB._lastPullAt&&(Date.now()-DB._lastPullAt)<120000))return;
   const today=todayKey();let changed=false;
   alcChecks.forEach(c=>{
     if((c.status==='pending'||c.status==='nophoto')&&daysBetween(c.date,today)>=4){
@@ -5904,6 +6513,8 @@ function closeDial(){document.getElementById('dialModal').classList.remove('open
 let _dialOdo=null; // {carrier:'odoNow'|'aOdoNow'|'eOdoNow'}
 function startCheckinDial(role){
   if(!session)return;
+  // alc46: 別の端末で既に出勤していたら、二重に出勤させない（最初の出勤時刻・オドメーターを上書きしていた）
+  try{reconcileTodayMap();const _r0=_myTodayRec();if(_r0&&_r0.checkin){showToast(`ℹ 本日は既に出勤済みです（${_r0.checkin}）`);refreshStampCard();renderTodayStatus();return;}}catch(e){}
   try{if(_vdGateNeeded()){openVdGate(role);return;}}catch(e){console.warn('vd gate',e);} // alc44: 満了した書類（未申請）があれば確認画面（打刻は可能）
   const map={emp:{carrier:'odoNow',dom:'emp',cb:function(){return stamp('checkin',false);}},
              adm:{carrier:'aOdoNow',dom:'adm',cb:function(){return adminStamp('checkin',false);}},
@@ -5913,6 +6524,7 @@ function startCheckinDial(role){
   const inp=document.getElementById('dial-odo-in');if(inp)inp.value='';
   openStampDial('ci',false,function(){openAlcModal(c.dom,'ci',c.cb,false);},null,null);
   dialOdoHint();
+  _stampFreshCheck(); // alc46
 }
 function dialOdoHint(){const h=document.getElementById('dial-odo-h');const i=document.getElementById('dial-odo-in');if(h&&i)h.innerHTML=_odoHintHtml(i.value);}
 // ダイヤル「次へ」時のオドメーター検証（出勤のみ）。OKなら役職別のキャリアに値を渡す
@@ -6171,9 +6783,9 @@ async function retryPhotoQueue(){
       await Promise.race([alcUpload(it.blob,it.path),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);
       // ★alc37: 写真が送れた時点で、既に確認者が電話確認などで判定済みなら「確認待ち」に戻さない
       //   （従来は自端末の古い nophoto を見て pending に戻し、同じ rev で時刻が後のため確認済みを巻き戻していた）
-      try{const rem=await alcFetchRemote();if(rem){alcChecks=alcMergeArrays(alcChecks,rem);_alcWriteLocal();}}catch(e){}
+      try{const rem=await alcFetchRemote();if(rem){alcChecks=alcMergeArrays(alcChecks,rem);try{alcChecks=JR.applyOps('ka_alc_checks',alcChecks);JR.resync(['ka_alc_checks']);}catch(e){}_alcWriteLocal();}}catch(e){}
       const c=alcChecks.find(x=>x.id===it.alcId);
-      if(c&&c.status==='nophoto'){c.photo=it.path;c.status='pending';c.rev=(c.rev||0)+1;c.updatedAt=Date.now();saveAlcChecks();try{renderAlcStatusSelf();updateAlcBadge();}catch(e){}}
+      if(c&&c.status==='nophoto'){c.photo=it.path;c.status='pending';delete c.photoWait;c.rev=(c.rev||0)+1;c.updatedAt=Date.now();saveAlcChecks();try{renderAlcStatusSelf();updateAlcBadge();}catch(e){}}
       else if(c&&(c.status==='ok'||c.status==='ng')){alcDeletePhoto(it.path);} // 判定済み → 写真は不要なので削除（容量対策）
       _photoRetryQ.splice(_photoRetryQ.indexOf(it),1);
       showToast('📷 写真の送信が完了しました');
@@ -6185,6 +6797,7 @@ async function autoResync(){
   try{
     if(typeof DB==='undefined'||!DB.configured())return;
     if(navigator.onLine===false)return;
+    if(JR.on&&JR._unsent)await JR.publish(); // alc46: 控えの未送信
     if(DB._dirtyKeys&&DB._dirtyKeys.size)await DB._flushDirty();
     await retryPhotoQueue();
   }catch(e){}
@@ -6724,17 +7337,17 @@ function _apprApplyRemote(k,rem){
   if(rem==null)return; // サーバーに無い → 端末のまま
   if(k==='ka_records'){
     DB._recRealRestored=false;
-    const m=kvMergeForPull(k,records,rem);
-    records=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
+    const m=JR.applyOps(k,kvMergeForPull(k,records,rem)); // alc46: 他の端末の控えも反映
+    records=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}try{JR.resync([k]);}catch(e){}
     if(DB._recRealRestored)DB._push(k,m); // 本物の退勤を復元したときはサーバーへ戻す（pullAll と同じ扱い）
   }else if(k==='ka_leave_requests'){
-    const m=kvMergeForPull(k,leaveRequests,rem);leaveRequests=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
+    const m=JR.applyOps(k,kvMergeForPull(k,leaveRequests,rem));leaveRequests=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}try{JR.resync([k]);}catch(e){}
   }else if(k==='ka_leave_grants'){
-    const m=kvMergeForPull(k,leaveGrants,rem);leaveGrants=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
+    const m=JR.applyOps(k,kvMergeForPull(k,leaveGrants,rem));leaveGrants=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}try{JR.resync([k]);}catch(e){}
   }else if(k==='ka_accounts'){
-    const m=kvMergeForPull(k,accounts,rem);accounts=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}
+    const m=JR.applyOps(k,kvMergeForPull(k,accounts,rem));accounts=m;try{localStorage.setItem(LSK(k),JSON.stringify(m));}catch(e){}try{JR.resync([k]);}catch(e){}
   }else if(k==='ka_vehicle_req'){ // alc44
-    const m=kvMergeForPull(k,vehicleReqs,rem);vehicleReqs=Array.isArray(m)?m:vehicleReqs;try{localStorage.setItem(LSK(k),JSON.stringify(vehicleReqs));}catch(e){}
+    const m=JR.applyOps(k,kvMergeForPull(k,vehicleReqs,rem));vehicleReqs=Array.isArray(m)?m:vehicleReqs;try{localStorage.setItem(LSK(k),JSON.stringify(vehicleReqs));}catch(e){}try{JR.resync([k]);}catch(e){}
   }else if(k==='ka_locked_months'||k==='ka_locked_emp_months'){
     // まるごと1値のキー: 自分が直前に送ったばかりなら端末を優先（pullAll と同じ保護）
     const fl=DB._recentlyFlushed&&DB._recentlyFlushed.get(k);
@@ -7126,7 +7739,12 @@ async function _alcCommit(pc){
       :(pc.otTime?{type:pc.type,time:pc.otTime,manual:true}:null));
   _dialTime=null;_dialOdo=null;_dialEarly=null; // 次回打刻への持ち越し防止
   const _otDate=pc.type==='ci'?todayKey():(todayMap[session.id]?.checkinDate||todayKey());
-  try{ await pc.cb(); }catch(e){ console.warn('stamp failed:',e); }
+  const _alcDate=todayKey(),_alcTime=alcNowTime(); // alc46: 酒気確認の日付・時刻は「送信を押した時点」で確定（写真の送信を待った後の時刻にしない）
+  let _stOk=true;
+  try{ const _sr=await pc.cb(); if(_sr===false)_stOk=false; }catch(e){ console.warn('stamp failed:',e); }
+  // alc46: 打刻を保存できなかった（別の端末で打刻済み・出勤記録なし・月ロック）ときは、酒気確認の記録を作らずに止める
+  //   （これまでは退勤が保存されていないのに酒気確認だけ作られ、「送信しました」と表示されていた）
+  if(!_stOk){try{refreshStampCard();renderTodayStatus();}catch(e){}return false;}
   // 直行直帰OFF（=残業申請）のとき、残業理由を当日レコードへ保存（emp/admin/exec共通）
   if(!pc.dchkChecked){
     const _r=(records[session.id]||[]).find(r=>r.date===_otDate);
@@ -7135,28 +7753,31 @@ async function _alcCommit(pc){
       S.set('ka_records',records);
     }
   }
-  // ── 打刻確定後に、写真アップロード＋酒気確認記録を作成（ここで時間がかかっても記録は失われない）──
-  let photoPath=null,status='nophoto';
+  // ── alc46: 酒気確認の記録を先に作り、写真は後から付ける ──
+  //   これまでは写真の送信（最大20秒）が終わってから記録を作っていたため、送信直後にアプリを閉じると記録が作られず、
+  //   確認者に見えないままになることがあった。記録（写真なし）を先に作って控えを送り、写真が届いたら「確認待ち」に切り替える。
   const _alcId=uid('alc');
-  if(!pc.skip&&pc.blob){
-    photoPath=session.id+'/'+todayKey()+'_'+pc.type+'_'+Date.now()+'.jpg';
+  const acc=curAcc();
+  const _hasPhoto=!pc.skip&&!!pc.blob;
+  const _chk={id:_alcId,empId:session.id,empName:acc?.name||'',storeId:acc?.storeId||null,
+    date:_alcDate,type:pc.type,time:_alcTime,val:pc.val,photo:null,status:'nophoto',
+    confirmedBy:null,confirmerRole:null,confirmedAt:null,method:null,note:null,rolledBack:false,rev:0,updatedAt:Date.now()};
+  if(_hasPhoto)_chk.photoWait=Date.now(); // 写真を送信中（確認者の画面に「写真送信中」と出す。届かなければ写真なしとして扱う）
+  alcChecks.push(_chk);
+  saveAlcChecks();
+  renderAlcStatusSelf();updateAlcBadge();
+  if(_hasPhoto){
+    const photoPath=session.id+'/'+_alcDate+'_'+pc.type+'_'+Date.now()+'.jpg';
     try{
       await Promise.race([alcUpload(pc.blob,photoPath),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);
-      status='pending';
+      _alcAttachPhoto(_alcId,photoPath);
     }catch(e){
       console.warn('alc upload failed:',e);
       // alc33: 写真は諦めず再送キューへ（成功すれば自動で「確認待ち」に切り替わる）。打刻自体は既に確定済み
       try{_photoRetryQ.push({blob:pc.blob,path:photoPath,alcId:_alcId,tries:0});}catch(_){}
-      photoPath=null;status='nophoto';
       showToast('⚠ 写真の送信に失敗しました。電波が戻り次第、自動で再送します（打刻は完了済み）');
     }
   }
-  const acc=curAcc();
-  alcChecks.push({id:_alcId,empId:session.id,empName:acc?.name||'',storeId:acc?.storeId||null,
-    date:todayKey(),type:pc.type,time:alcNowTime(),val:pc.val,photo:photoPath,status,
-    confirmedBy:null,confirmerRole:null,confirmedAt:null,method:null,note:null,rolledBack:false,rev:0,updatedAt:Date.now()});
-  saveAlcChecks();
-  renderAlcStatusSelf();updateAlcBadge();
   // alc33: 退勤後の流れ
   //  ・「本日のまとめ」経由（viaVisit）＝勤務時間は送信前に確認済み → 残業31分以上なら申請画面だけ出す
   //  ・訪問実績が非表示の人（まとめ画面なし）＝従来どおり勤務時間の確認画面を出す
@@ -7172,6 +7793,7 @@ async function _alcCommit(pc){
     }
   }catch(e){console.warn('apply write failed',e);}
   try{renderTodayStatus();}catch(e){}
+  return true;
 }
 // 現在のモーダル状態から保留コンテキストを生成
 function _alcCtxToPC(skip){
@@ -7247,7 +7869,13 @@ function sanitizeTodayMap(){
 function reconcileTodayMap(){
   const id=session&&session.id; if(!id)return;
   const rec=(records[id]||[]).find(r=>r.date===todayKey());
-  if(!rec||!rec.checkin) return; // 当日の出勤記録が無ければ何もしない（未出勤のまま）
+  if(!rec||!rec.checkin){
+    // alc46: 記録に今日の出勤が無いのに当日状態だけ「勤務中」になっている（確認者が出勤を差し戻した・記録を削除した、を別の端末で行った）
+    //   → 記録を正として未出勤に戻す（そのまま退勤すると、差し戻された出勤時刻で記録を作り直してしまうため）
+    const td0=todayMap[id]||{};
+    if(td0.checkinTime&&td0.checkinDate===todayKey()&&JR.on&&typeof JR.shadow.ka_records==='string'){todayMap[id]={};S.set('ka_today',todayMap);}
+    return; // 当日の出勤記録が無ければ未出勤のまま
+  }
   const td=todayMap[id]||{};
   if(!rec.checkout){
     // 出勤済み・未退勤：todayMapにcheckinが無ければ記録から復元（退勤可能にする）
@@ -7265,25 +7893,41 @@ function reconcileTodayMap(){
 }
 function empCheckoutFlow(){
   reconcileTodayMap();
+  {const _rr=_myTodayRec();if(_rr&&_rr.checkout&&!_rr.autoCheckout){showToast(`ℹ 本日は既に退勤済みです（${_rr.checkout}）`);try{refreshStampCard();renderTodayStatus();}catch(e){}return;}} // alc46: 別の端末で退勤済み
   const td=todayMap[session?.id];
   if(!td||!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
   openStampDial('co',td.fullTimeFlag||false,function(){openAlcModal('emp','co',()=>stamp('checkout'),td.fullTimeFlag||false);},null,null);
+  _stampFreshCheck(); // alc46
 }
 function adminCheckoutFlow(){
   reconcileTodayMap();
+  {const _rr=_myTodayRec();if(_rr&&_rr.checkout&&!_rr.autoCheckout){showToast(`ℹ 本日は既に退勤済みです（${_rr.checkout}）`);try{refreshStampCard();renderTodayStatus();}catch(e){}return;}} // alc46: 別の端末で退勤済み
   const td=todayMap[session?.id];
   if(!td||!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
   openStampDial('co',td.fullTimeFlag||false,function(){openAlcModal('adm','co',()=>adminStamp('checkout'),td.fullTimeFlag||false);},null,null);
+  _stampFreshCheck(); // alc46
 }
 // ── 本人向けステータス表示 ──
+// alc46: 同じ人・同じ日・同じ種別の記録が複数あるとき、どの端末でも同じ1件を選ぶ（配列の並び順は端末ごとに違うことがある）。
+//   「退勤忘れ」で作られた仮の記録より本人が出した記録を優先し、次に時刻の新しいほう。
+function _alcNewer(c,b){
+  const fb=!!_alcIsForgot(b),fc=!!_alcIsForgot(c);
+  if(fb!==fc)return fb;
+  const tb=String(b.time||''),tc=String(c.time||'');
+  if(tc!==tb)return tc>tb;
+  const ub=b.updatedAt||0,uc=c.updatedAt||0;
+  if(uc!==ub)return uc>ub;
+  return true; // 同じなら配列で後ろにあるほう（従来どおり）
+}
 function alcLatest(empId,dk,type){
-  for(let i=alcChecks.length-1;i>=0;i--){const c=alcChecks[i];if(c.empId===empId&&c.date===dk&&c.type===type)return c;}
-  return null;
+  let best=null;
+  for(let i=0;i<alcChecks.length;i++){const c=alcChecks[i];if(c.empId===empId&&c.date===dk&&c.type===type&&(!best||_alcNewer(c,best)))best=c;}
+  return best;
 }
 function alcStatusLabel(c){
   if(!c)return'<span style="color:var(--dim)">未実施</span>';
   if(c.status==='pending')return'<span style="color:var(--yw)">⏳ 管理者確認待ち</span>';
-  if(c.status==='nophoto')return'<span style="color:var(--yw)">📵 写真なし・電話確認待ち</span>';
+  if(c.status==='nophoto')return _alcPhotoWaiting(c)?'<span style="color:var(--yw)">📷 写真を送信中…</span>':'<span style="color:var(--yw)">📵 写真なし・電話確認待ち</span>';
   if(c.status==='ok')return`<span style="color:var(--gn)">✅ 確認済み（${esc(c.confirmedBy)}）</span>`;
   if(c.status==='ng')return`<span style="color:var(--rd)">🚫 異常あり${c.note?'：'+esc(c.note):''}</span>${c.rolledBack?'<br><span style="color:var(--yw);font-size:11px">⚠ 打刻が差し戻されました。画面を再読み込みして、もう一度打刻してください</span>':''}`;
   return'';
@@ -7348,7 +7992,9 @@ function _alcPendRow(c){
       <div style="display:flex;gap:12px;align-items:flex-start;margin:8px 0">
         ${c.photo
           ?`<img src="${alcPhotoUrl(c.photo)}" alt="チェック写真" style="width:130px;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);cursor:pointer" onclick="window.open(this.src,'_blank')" onerror="this.outerHTML='<div style=&quot;font-size:11px;color:var(--rd);padding:8px&quot;>⚠ 写真を取得できません（通信状況を確認）</div>'">`
-          :`<div style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;background:var(--sf2);border:1px dashed var(--yw);border-radius:8px;font-size:11px;color:var(--yw);text-align:center;line-height:1.8">📵 写真なし<br>電話等で本人と対話し<br>声の調子を確認</div>`}
+          :(_alcPhotoWaiting(c)
+            ?`<div style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;background:var(--sf2);border:1px dashed var(--ac);border-radius:8px;font-size:11px;color:var(--ac);text-align:center;line-height:1.8">📷 写真を送信中…<br>少し待つと届きます<br>（🔄 最新を取得）</div>`
+            :`<div style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;background:var(--sf2);border:1px dashed var(--yw);border-radius:8px;font-size:11px;color:var(--yw);text-align:center;line-height:1.8">📵 写真なし<br>電話等で本人と対話し<br>声の調子を確認</div>`)}
         <div style="font-size:13px;line-height:2">
           <div>測定値: <b style="font-family:var(--mo);color:${alcValColor(c.val)}">${parseFloat(c.val||0).toFixed(2)} mg/L</b></div>
           <div style="font-size:11px;color:var(--dim)">顔色・表情・検知器の数値を<br>確認してから判定してください</div>
@@ -7625,21 +8271,24 @@ function alcCsvNote(empId,dk){
 
 async function stamp(type,fullTimeFlag){
   if(_actionGuard.has('stamp'))return;_actionGuard.add('stamp');
-  try{await _stampInner(type,fullTimeFlag);}finally{setTimeout(()=>_actionGuard.delete('stamp'),1000);}
+  try{return await _stampInner(type,fullTimeFlag);}finally{setTimeout(()=>_actionGuard.delete('stamp'),1000);}
 }
 async function _stampInner(type,fullTimeFlag){
   const dk0=todayKey();
-  if(isMonthLocked(dk0.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  if(isMonthLocked(dk0.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return false;}
   const isAdmin=curAcc()?.role==='admin';
   const n=new Date();
   // 直行直帰チェックON時は所定時刻で打刻（アルコールチェックモーダル経由でのみ設定される）
   const _dchkT=consumeDchk(type);
   const time=_dchkT||[n.getHours(),n.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
+  const loc=await getLocForStamp();
+  // alc46: 位置情報を待つ間に同期が入っても、最新の記録から当日状態を引き直してから確定する／別の端末で打刻済みなら保存しない
+  if(type!=='checkin'){try{reconcileTodayMap();}catch(e){}}
   if(!todayMap[session.id])todayMap[session.id]={};
   const td=todayMap[session.id];
-  const loc=await getLocForStamp();
   const ciBtn=isAdmin?'aCiBtn':'ciBtnEmp', coBtn=isAdmin?'aCoBtn':'coBtnEmp';
   const ciTime=isAdmin?'aCiTime':'ciTimeEmp', coTime=isAdmin?'aCoTime':'coTimeEmp';
+  {const _g=_stampGuard(type,td);if(_g){showToast(_g);try{refreshStampCard();renderTodayStatus();}catch(e){}return false;}}
   if(type==='checkin'){
     td.checkinTime=time;td.checkinLoc=loc;td.checkinDate=todayKey();
     if(fullTimeFlag)td.fullTimeFlag=true;else delete td.fullTimeFlag;
@@ -7667,7 +8316,7 @@ async function _stampInner(type,fullTimeFlag){
     S.set('ka_records',records);
     S.set('ka_today',todayMap);showToast(_dchkT?`✅ 出勤を打刻しました（${_stampTimeLabel()}: ${_dchkT}）`:'✅ 出勤を打刻しました');
       }else{
-    if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
+    if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return false;}
     td.checkoutTime=time;td.checkoutLoc=loc;
     const coEl=document.getElementById(coTime);if(coEl)coEl.textContent=time;
     const cbEl=document.getElementById(coBtn);if(cbEl)cbEl.disabled=true;
@@ -7678,6 +8327,7 @@ async function _stampInner(type,fullTimeFlag){
     autoSaveRecordA(td,td.checkinDate||todayKey());
         showToast(_dchkT?`✅ 退勤・記録を自動保存しました（${_stampTimeLabel()}: ${_dchkT}）`:'✅ 退勤・記録を自動保存しました');
   }
+  return true;
 }
 
 function autoSaveRecordA(td,dateOverride){
@@ -7895,7 +8545,7 @@ function renderRecordsA(){
   const rfeat=getAdminFeatures();
   const rShowK=rfeat.kintai!==false,rShowH=rfeat.health!==false,rShowO=rfeat.odo!==false;
   list.innerHTML=recs.map(r=>{
-    const gi=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);
+    const gi=allRecs.findIndex(x=>x.date===r.date&&x.checkin===r.checkin);_ixNote('recA',gi,r);
     const isOdoOnly=!r.checkin&&!r.checkout&&r.odometer!=null;
     const isHolidayVehicle=isOdoOnly&&rShowK;
     const missCO=rShowK&&r.checkin&&!r.checkout&&!isOdoOnly&&r.date!==todayKey();
@@ -7919,11 +8569,17 @@ function renderRecordsA(){
   }).join('');
 }
 function deleteRecordA(i){
-  const r=records[session.id][i];
-  if(r&&isMonthLocked(r.date.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  // alc46: 描画した後に同期で記録が増減していても、押した行の日付の記録だけを削除する
+  const arr=records[session.id]||[];
+  const r=arr[_ixFind('recA',arr,i)];
+  if(!r){showToast('⚠ 対象の記録が見つかりません（一覧を更新しました）');try{renderRecordsA();}catch(e){}return;}
+  if(isMonthLocked(r.date.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  const delDate=r.date;
   confirmAction('この記録を削除しますか？',()=>{
-    addALog('delete',records[session.id][i].date,'記録を削除しました');
-    records[session.id].splice(i,1);S.set('ka_records',records);renderRecordsA();showToast('🗑 削除しました');
+    const a2=records[session.id]||[];const j=a2.findIndex(x=>x&&x.date===delDate);
+    if(j<0){showToast('⚠ 対象記録が見つかりません（再読み込みしてください）');return;}
+    addALog('delete',delDate,'記録を削除しました');
+    a2.splice(j,1);JR.withDel(()=>S.set('ka_records',records));renderRecordsA();showToast('🗑 削除しました');
   },'削除する');
 }
 function renderEditListA(){
@@ -7958,7 +8614,8 @@ function renderEditListA(){
   renderAuditLogA();
 }
 function saveEditA(i){
-  const empId=session.id,recs=records[empId],r=recs[i];
+  const empId=session.id,recs=records[empId]||[],r=recs[_ixFind('editA',recs,i)]; // alc46
+  if(!r){showToast('⚠ 対象の記録が見つかりません（一覧を更新しました）');try{renderEditListA();}catch(e){}return;}
   if(isMonthLocked(r.date.slice(0,7),empId)){showToast('🔒 この月はロックされています');return;}
   const newCi=document.getElementById(`ea_ci_${i}`).value||null,newCo=document.getElementById(`ea_co_${i}`).value||null;
   const newOdStr=document.getElementById(`ea_od_${i}`).value,newHl=document.getElementById(`ea_hl_${i}`).value;
@@ -8008,23 +8665,197 @@ function renderAuditLogA(){
 //   最新を取り込んでも古い「未確認」が残って見えた（別の確認者が判定済みの分が消えない）。
 //   表示中ページに加えて、酒気確認の全画面（役員カード・今日のトップカード・各タブ）と今日のステータスを必ず最新にする。
 //   入力中の画面（勤怠修正・従業員管理・訪問実績）は入力内容を消さないよう再描画しない。
-function _afterPullRefresh(){
+/* ══ alc46: 端末をまたいだ打刻・表示の整合 ══ */
+// 打刻カード（出勤・退勤ボタン、時刻、状態）を、今の記録から描き直す。
+//   これまでは起動時にしか描かなかったため、同期で別の端末の出勤を取り込んでも「未出勤」のままで、退勤ボタンが押せなかった。
+function refreshStampCard(){
+  if(!session)return;
+  const acc=curAcc();if(!acc)return;
+  try{reconcileTodayMap();}catch(e){}
+  let td=todayMap[session.id]||{};
+  if(td.checkinDate&&td.checkinDate!==todayKey())td={};
+  const paint=function(ids){
+    const g=id=>document.getElementById(id);
+    const ciB=g(ids[0]),coB=g(ids[1]),ciT=g(ids[2]),coT=g(ids[3]);
+    if(!ciB&&!coB&&!ciT&&!coT)return;
+    if(td.checkinTime){
+      if(ciT)ciT.textContent=td.checkinTime;if(ciB)ciB.disabled=true;
+      if(td.checkoutTime){
+        if(coT)coT.textContent=td.checkoutTime;if(coB)coB.disabled=true;
+        ids[4]('退勤済','var(--ac2)');
+        try{ids[5](toMins(td.checkinTime),toMins(td.checkoutTime));}catch(e){}
+      }else{
+        if(coT&&/^\d{1,2}:\d{2}$/.test(coT.textContent||''))coT.textContent='--:--';
+        if(coB)coB.disabled=false;
+        ids[4]('勤務中','var(--gn)');
+      }
+    }else{
+      if(ciB)ciB.disabled=false;if(coB)coB.disabled=true;
+      if(ciT)ciT.textContent='--:--';if(coT)coT.textContent='--:--';
+      ids[4]('未出勤','var(--dim)');
+    }
+  };
+  try{
+    if(acc.role==='executive'){paint(['eCiBtn','eCoBtn','eCiTime','eCoTime',setStE,renderWorkHoursE]);paint(['aCiBtn','aCoBtn','aCiTime','aCoTime',setStA,renderWorkHoursA]);}
+    else if(acc.role==='admin')paint(['aCiBtn','aCoBtn','aCiTime','aCoTime',setStA,renderWorkHoursA]);
+    else paint(['ciBtnEmp','coBtnEmp','ciTimeEmp','coTimeEmp',function(t,c){try{setSt(t,c);}catch(e){}},renderWorkHours]);
+  }catch(e){console.warn('stamp card refresh failed',e);}
+}
+// 今日の自分の記録
+function _myTodayRec(){return session?((records[session.id]||[]).find(r=>r.date===todayKey())||null):null;}
+// 出勤・退勤の画面を開いている途中で「別の端末で既に打刻済み」と分かったら、開いている画面を閉じて知らせる
+function _stampFlowType(){
+  try{
+    const op=id=>{const e=document.getElementById(id);return !!(e&&e.classList.contains('open'));};
+    if(op('dialModal')&&_dialSt&&_dialSt.type)return _dialSt.type;
+    if(op('alcModal')&&_alcCtx&&_alcCtx.type)return _alcCtx.type;
+    if(op('visitConfirmModal')&&_pendingCheckout)return 'co';
+    if(op('earlyNoticeModal')||op('earlyApplyModal'))return 'ci';
+  }catch(e){}
+  return null;
+}
+function _abortStampFlow(msg){
+  try{['dialModal','alcModal','visitConfirmModal','earlyNoticeModal','earlyApplyModal'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('open');});}catch(e){}
+  try{_alcCtx=null;_pendingCheckout=null;_dialTime=null;_dialOdo=null;_dialEarly=null;}catch(e){}
+  try{refreshStampCard();renderTodayStatus();}catch(e){}
+  showToast(msg);
+}
+// 打刻を始めたら、裏で他の端末の控えを確認する（画面は待たせない）
+function _stampFreshCheck(){
+  try{
+    Promise.resolve(syncTick(true)).then(()=>{
+      const ty=_stampFlowType();if(!ty||!session)return;
+      const r=_myTodayRec();
+      if(ty==='ci'&&r&&r.checkin)_abortStampFlow(`ℹ 別の端末で既に出勤済みです（${r.checkin}）。この端末の出勤は取り消しました`);
+      else if(ty==='co'&&r&&r.checkout&&!r.autoCheckout)_abortStampFlow(`ℹ 別の端末で既に退勤済みです（${r.checkout}）`);
+    }).catch(()=>{});
+  }catch(e){}
+}
+/* ── 毎分の軽い確認（他の端末の変更を自動で反映）──
+   まず小さな番号（kjv・ka_alc_ver）だけ取得し、変わっていたときだけ直近の控え（kjr.*）を取りに行く。
+   塊（数百KB）は取りに行かない。打刻などの入力画面を開いている間は何もしない（force のときを除く）。 */
+let _syncTicking=false,_softSyncAt=0,_softSyncing=false,_selfAutoCoPending=false;
+function _anyModalOpen(){
+  try{return ['dialModal','alcModal','visitConfirmModal','earlyNoticeModal','earlyApplyModal','alcNgModal','otApplyModal','dayCfmModal','lcModal','lgAdjModal','vdModal','vdGateModal','vdRejectModal','fuelModal','holidayOdoModal','settingsModal','archiveModal','ciModal','aciModal','eciModal','cfmModal'].some(id=>{const e=document.getElementById(id);return !!(e&&e.classList.contains('open'));});}catch(e){return false;}
+}
+async function syncTick(force){
+  if(_syncTicking||!JR.on||!session||!DB.configured())return false;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return false;
+  if(!force){
+    if(typeof document!=='undefined'&&document.visibilityState&&document.visibilityState!=='visible')return false;
+    if(_anyModalOpen())return false;
+    const ov=document.getElementById('loadingOverlay');if(ov&&ov.style.display&&ov.style.display!=='none')return false;
+  }
+  _syncTicking=true;
+  try{
+    const vr=await DB._fetchRows('key=in.(kjv,ka_alc_ver)',6000);
+    if(!vr.ok)return false;
+    const vm={};vr.rows.forEach(r=>{if(r)vm[r.key]=r.value;});
+    let changed=false;const chKeys=[];
+    if(vm.kjv!==undefined&&vm.kjv!==JR._verSeen){
+      const jr=await DB._fetchRows('key=like.kjr.*',10000);
+      if(jr.ok){JR.ingest(jr.rows);JR._verSeen=vm.kjv;}
+    }
+    if(JR.pgen!==JR._appliedPgen){
+      const g=JR.pgen,ks=JR.applyToLocal();JR._appliedPgen=g;
+      ks.forEach(k=>chKeys.push(k));if(ks.length)changed=true;
+    }
+    if(vm.ka_alc_ver!==undefined&&vm.ka_alc_ver!==null&&vm.ka_alc_ver!==_alcVerSeen){
+      // 控えを送る端末（alc46 以降）が付けた番号（'j' で始まる）なら、内容は控えで取り込み済み → 一覧（数百KB）は取りに行かない。
+      // 旧ビルドの端末が付けた番号（数値）のときだけ一覧を取り直す
+      if(typeof vm.ka_alc_ver==='string'&&vm.ka_alc_ver.charAt(0)==='j')_alcVerSeen=vm.ka_alc_ver;
+      else{try{const sig0=_alcSig();if(await alcRefresh({render:false})&&_alcSig()!==sig0){changed=true;chKeys.push('ka_alc_checks');}}catch(e){}}
+    }
+    if(changed){loadStateFromLocal();_afterPullRefresh({keys:chKeys});}
+    return changed;
+  }catch(e){console.warn('sync tick failed',e);return false;}
+  finally{_syncTicking=false;}
+}
+// 画面を止めずに全体を取り込み直す（自分の退勤忘れの判定の前など）。3分に1回まで
+async function softSync(){
+  if(_softSyncing||!DB.configured()||!session)return false;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return false;
+  if((Date.now()-_softSyncAt)<180000)return false;
+  _softSyncAt=Date.now();_softSyncing=true;
+  try{
+    const ok=await DB.pullAll();
+    if(ok){loadStateFromLocal();try{checkPendingAutoCheckout();}catch(e){}_afterPullRefresh();}
+    return ok;
+  }catch(e){return false;}
+  finally{_softSyncing=false;}
+}
+try{setInterval(function(){try{syncTick();}catch(e){}},60000);}catch(e){}
+// 一覧のボタンは「描画した時点の番号」を持っている。同期で記録が増減しても別の日の記録を操作しないよう、描画時の日付で引き直す
+const _ixMap={};
+function _ixNote(list,i,r){if(!_ixMap[list])_ixMap[list]={};_ixMap[list][i]=(r&&r.date)||null;}
+function _ixFind(list,arr,i){
+  if(!Array.isArray(arr))return -1;
+  const d=(_ixMap[list]||{})[i];
+  if(d===undefined||d===null)return arr[i]?i:-1;
+  if(arr[i]&&arr[i].date===d)return i;
+  return arr.findIndex(x=>x&&x.date===d);
+}
+// 酒気確認: サーバーの一覧を取得（失敗と「まだ無い」を区別する）
+async function alcFetchRemoteEx(){
+  if(!DB.configured())return {ok:false};
+  const f=await DB._fetchKeyEx('ka_alc_checks');
+  if(!f.ok)return {ok:false};
+  return {ok:true,value:Array.isArray(f.value)?f.value:null};
+}
+// 酒気確認: 先に作った記録へ、送信できた写真を付ける（既に電話確認などで判定済みなら写真は捨てる）
+function _alcAttachPhoto(id,path){
+  const c=alcChecks.find(x=>x.id===id);
+  if(!c){try{alcDeletePhoto(path);}catch(e){}return false;}
+  if(c.status==='ok'||c.status==='ng'){try{alcDeletePhoto(path);}catch(e){}return false;}
+  c.photo=path;c.status='pending';delete c.photoWait;c.rev=(c.rev||0)+1;c.updatedAt=Date.now();
+  saveAlcChecks();
+  try{renderAlcStatusSelf();updateAlcBadge();}catch(e){}
+  return true;
+}
+function _alcPhotoWaiting(c){return !!(c&&c.status==='nophoto'&&c.photoWait&&(Date.now()-c.photoWait)<180000);}
+// alc46: opt.keys（毎分の軽い確認で変わったキー）があるときは、そのデータを使う画面だけ描き直す（開いている折りたたみをむやみに閉じない）
+function _afterPullRefresh(opt){
+  const ks=(opt&&Array.isArray(opt.keys))?new Set(opt.keys):null;
+  const hit=function(){if(!ks)return true;for(let i=0;i<arguments.length;i++){if(ks.has(arguments[i]))return true;}return false;};
   try{
     const activePg=document.querySelector('#sc-emp .page.active');
     if(activePg){const id=activePg.id.replace('pg-','');
-      if(id==='records')renderRecords();if(id==='leave')renderLeaveTab();}
+      if(id==='records'&&hit('ka_records','ka_visits'))renderRecords();if(id==='leave'&&hit('ka_leave_requests','ka_leave_grants','ka_accounts'))renderLeaveTab();}
     const adminPg=document.querySelector('#sc-admin .page.active');
     if(adminPg){const id=adminPg.id.replace('pg-admin-','');
-      if(id==='summary')renderAdmin();if(id==='leave')renderAdminLeave();if(id==='close'){try{renderCloseCheck();}catch(e){}}if(id==='today'){try{renderOtQueue();}catch(e){}}}
+      if(id==='summary'&&hit('ka_records','ka_visits','ka_accounts','ka_leave_requests','ka_fuel','ka_vehicle_req')){
+        // 開いていた日別一覧（勤怠・運行管理表／訪問実績）は、描き直した後に開き直す（同期のたびに閉じてしまわないように）
+        let opened=[];try{opened=Array.from(document.querySelectorAll('#sc-admin [id^="hd_"].open, #sc-admin [id^="vd_"].open')).map(e=>e.id);}catch(e){}
+        renderAdmin();
+        opened.forEach(pid=>{try{const el=document.getElementById(pid);if(el&&!el.classList.contains('open'))toggleDetail(pid);}catch(e){}});
+      }
+      if(id==='leave'&&hit('ka_leave_requests','ka_leave_grants','ka_accounts'))renderAdminLeave();
+      if(id==='close'&&hit('ka_records','ka_alc_checks','ka_leave_requests','ka_vehicle_req','ka_fuel','ka_accounts')){try{renderCloseCheck();}catch(e){}}
+      if(id==='today'&&hit('ka_records')){try{renderOtQueue();}catch(e){}}}
     const ex=document.getElementById('sc-exec');
-    if(ex&&ex.style.display!=='none'&&typeof renderExecScreen==='function'&&document.getElementById('storeList'))renderExecScreen();
+    if(ex&&ex.style.display!=='none'&&typeof renderExecScreen==='function'&&document.getElementById('storeList')&&hit('ka_records','ka_leave_requests','ka_leave_grants','ka_vehicle_req','ka_accounts','ka_stores'))renderExecScreen();
   }catch(e){console.warn('page re-render failed',e);}
-  try{renderAlcQueue();}catch(e){}
+  try{refreshStampCard();}catch(e){} // alc46: 別の端末での出勤・退勤を打刻カードへ反映
+  if(hit('ka_alc_checks','ka_accounts')){try{renderAlcQueue();}catch(e){}}
   try{updateAlcBadge();}catch(e){}
   try{renderAlcStatusSelf();}catch(e){}
   try{renderTodayStatus();}catch(e){}
+  try{if(hit('ka_leave_requests','ka_vehicle_req','ka_accounts'))updateLeaveBadge();}catch(e){}
   try{applyAdminNavVisibility();}catch(e){}
-  try{_alcVerSeen=S.get('ka_alc_ver');_alcLastFull=Date.now();}catch(e){} // 全キーを取り込んだ直後＝酒気確認は最新を見た状態
+  if(!ks){try{_alcVerSeen=S.get('ka_alc_ver');_alcLastFull=Date.now();}catch(e){}} // 全キーを取り込んだ直後＝酒気確認は最新を見た状態
+}
+// alc46: 二重打刻の防止（同じアカウントを別の端末でも使っている場合）。問題なければ null、あれば案内文
+function _stampGuard(type,td){
+  const today=todayKey();
+  if(type==='checkin'){
+    const r=(records[session.id]||[]).find(x=>x.date===today);
+    if(r&&r.checkin)return `ℹ 本日は既に出勤済みです（${r.checkin}）。今回の打刻は保存していません`;
+    return null;
+  }
+  const dk=(td&&td.checkinDate)||today;
+  const r=(records[session.id]||[]).find(x=>x.date===dk);
+  if(r&&r.checkout&&!r.autoCheckout)return `ℹ 既に退勤済みです（${r.checkout}）。今回の打刻は保存していません`;
+  return null;
 }
 async function manualSync(){
   if(!DB.configured()){showToast('⚠ Supabase未設定');return;}
@@ -8178,15 +9009,18 @@ async function confirmAdminCheckin(){
 // ── 管理者 打刻 ──
 async function adminStamp(type,fullTimeFlag){
   const dk0a=todayKey();
-  if(isMonthLocked(dk0a.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+  if(isMonthLocked(dk0a.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return false;}
   const n=new Date();
   // 直行直帰チェックON時は所定時刻で打刻（アルコールチェックモーダル経由でのみ設定される）
   const _dchkTA=consumeDchk(type);
   const time=_dchkTA||[n.getHours(),n.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
-  if(!todayMap[session.id])todayMap[session.id]={};
-  const td=todayMap[session.id];
   // GPS - キャッシュ済み位置を使用（ポップアップなし）
   const loc=await getLocForStamp();
+  // alc46: 位置情報を待つ間に同期が入っても、最新の記録から当日状態を引き直してから確定する／別の端末で打刻済みなら保存しない
+  if(type!=='checkin'){try{reconcileTodayMap();}catch(e){}}
+  if(!todayMap[session.id])todayMap[session.id]={};
+  const td=todayMap[session.id];
+  {const _g=_stampGuard(type,td);if(_g){showToast(_g);try{refreshStampCard();renderTodayStatus();}catch(e){}return false;}}
   if(type==='checkin'){
     td.checkinTime=time;td.checkinLoc=loc;td.checkinDate=todayKey();
     if(fullTimeFlag)td.fullTimeFlag=true;else delete td.fullTimeFlag;
@@ -8212,7 +9046,7 @@ async function adminStamp(type,fullTimeFlag){
     S.set('ka_records',records);
     S.set('ka_today',todayMap);showToast(_dchkTA?`✅ 出勤を打刻しました（${_stampTimeLabel()}: ${_dchkTA}）`:'✅ 出勤を打刻しました');
       }else{
-    if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
+    if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return false;}
     td.checkoutTime=time;td.checkoutLoc=loc;
     const coT=document.getElementById('aCoTime');if(coT)coT.textContent=time;
     const coB=document.getElementById('aCoBtn');if(coB)coB.disabled=true;
@@ -8229,6 +9063,7 @@ async function adminStamp(type,fullTimeFlag){
     S.set('ka_today',todayMap);
     adminAutoSave(td);showToast(_dchkTA?`✅ 退勤・記録を自動保存しました（${_stampTimeLabel()}: ${_dchkTA}）`:'✅ 退勤・記録を自動保存しました');
   }
+  return true;
 }
 function adminAutoSave(td){
   const empId=session.id,dk=td.checkinDate||todayKey();
@@ -8343,21 +9178,26 @@ async function confirmExecCheckin(){
 }
 function execCheckoutFlow(){
   reconcileTodayMap();
+  {const _rr=_myTodayRec();if(_rr&&_rr.checkout&&!_rr.autoCheckout){showToast(`ℹ 本日は既に退勤済みです（${_rr.checkout}）`);try{refreshStampCard();renderTodayStatus();}catch(e){}return;}} // alc46: 別の端末で退勤済み
   const td=todayMap[session?.id];
   if(!td||!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
   openStampDial('co',td.fullTimeFlag||false,function(){openAlcModal('exec','co',()=>execStamp('checkout'),td.fullTimeFlag||false);},null,null);
+  _stampFreshCheck(); // alc46
 }
 async function execStamp(type,fullTimeFlag){
   if(_actionGuard.has('execStamp'))return;_actionGuard.add('execStamp');
   try{
     const dk0=todayKey();
-    if(isMonthLocked(dk0.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return;}
+    if(isMonthLocked(dk0.slice(0,7),session?.id)){showToast('🔒 この月はロックされています');return false;}
     const n=new Date();
     const _dchkT=consumeDchk(type);
     const time=_dchkT||[n.getHours(),n.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
+    const loc=await getLocForStamp();
+    // alc46: 位置情報を待つ間に同期が入っても、最新の記録から当日状態を引き直してから確定する／別の端末で打刻済みなら保存しない
+    if(type!=='checkin'){try{reconcileTodayMap();}catch(e){}}
     if(!todayMap[session.id])todayMap[session.id]={};
     const td=todayMap[session.id];
-    const loc=await getLocForStamp();
+    {const _g=_stampGuard(type,td);if(_g){showToast(_g);try{refreshStampCard();renderTodayStatus();}catch(e){}return false;}}
     if(type==='checkin'){
       td.checkinTime=time;td.checkinLoc=loc;td.checkinDate=todayKey();
       if(fullTimeFlag)td.fullTimeFlag=true;else delete td.fullTimeFlag;
@@ -8378,7 +9218,7 @@ async function execStamp(type,fullTimeFlag){
       S.set('ka_records',records);S.set('ka_today',todayMap);
       showToast(_dchkT?`✅ 出勤を打刻しました（${_stampTimeLabel()}: ${_dchkT}）`:'✅ 出勤を打刻しました');
     }else{
-      if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return;}
+      if(!td.checkinTime){showToast('⚠ 先に出勤打刻してください');return false;}
       td.checkoutTime=time;td.checkoutLoc=loc;
       const coT=document.getElementById('eCoTime');if(coT)coT.textContent=time;
       const coB=document.getElementById('eCoBtn');if(coB)coB.disabled=true;
@@ -8387,6 +9227,7 @@ async function execStamp(type,fullTimeFlag){
       execAutoSave(td);
       showToast(_dchkT?`✅ 退勤・記録を自動保存しました（${_stampTimeLabel()}: ${_dchkT}）`:'✅ 退勤・記録を自動保存しました');
     }
+    return true;
   }finally{setTimeout(()=>_actionGuard.delete('execStamp'),1000);}
 }
 function execAutoSave(td){
@@ -8719,7 +9560,7 @@ function buildVisitEditHTML(empId, month, prefix){
   const dis=isLocked?' disabled':'';
   const sm=(()=>{const a=empId===session?.id?curAcc():(accounts.find(x=>x.id===empId)||{});return(a.profession||'nurse')==='rehab'?40:30;})();
   return (isLocked?'<div class="lock-banner" style="margin-bottom:10px">🔒 この月はロックされています（閲覧のみ）</div>':'')+vRecs.map(v=>{
-    const gi=allV.findIndex(x=>x.date===v.date);
+    const gi=allV.findIndex(x=>x.date===v.date);_ixNote('vis'+prefix+':'+empId,gi,v);
     const flds=[
       {id:`ve${prefix}_sales_${gi}`,lbl:'営業件数',val:v.sales||0,step:'1',unit:'件'},
       {id:`ve${prefix}_c30_${gi}`,lbl:`介護${sm}分`,val:v.c30||0,step:'1',unit:'回'},
@@ -8744,8 +9585,9 @@ function buildVisitEditHTML(empId, month, prefix){
 }
 
 function saveVisitEdit(empId, gi, prefix){
-  if(isMonthLocked((visits[empId]||[])[gi]?.date?.slice(0,7),empId)){showToast('🔒 この月はロックされています');return;}
-  const v=(visits[empId]||[])[gi];if(!v)return;
+  const v=(visits[empId]||[])[_ixFind('vis'+prefix+':'+empId,visits[empId]||[],gi)]; // alc46: 描画時の日付で引き直す
+  if(!v){showToast('⚠ 対象の訪問実績が見つかりません（一覧を更新しました）');try{if(prefix==='A'){renderVisitEditA();}else{renderVisitEdit();}}catch(e){}return;}
+  if(isMonthLocked(v.date?.slice(0,7),empId)){showToast('🔒 この月はロックされています');return;}
   const g=id=>{const el=document.getElementById(id);return Math.max(0,parseFloat(el?.value)||0);};
   const before={...v};
   v.sales=g(`ve${prefix}_sales_${gi}`);v.c30=g(`ve${prefix}_c30_${gi}`);v.c60=g(`ve${prefix}_c60_${gi}`);
@@ -8891,6 +9733,7 @@ function loadStateFromLocal(){
   fuelLogs=S.get('ka_fuel')||[]; // alc36
   vehicleReqs=S.get('ka_vehicle_req')||[]; // alc44
   if(!Array.isArray(vehicleReqs))vehicleReqs=[];
+  try{JR.resync();}catch(e){console.warn('journal resync failed',e);} // alc46: ここからの変更を控えにする（基準＝読み込んだ直後の値）
   try{dataIntegrityCheck();}catch(e){console.warn('integrity check error',e);} // alc33: 読み取り専用の整合性チェック（データは一切書き換えない）
   sanitizeTodayMap(); // ★同期で復活しうる古い「勤務中」状態を records と整合（誤自動退勤の防止）
   pruneAlcChecks(); // 13ヶ月より古い確認記録を削除（1年保存義務+余裕分）
@@ -8968,8 +9811,10 @@ async function syncAndEnter(){
 
 // ページ離脱時に未同期データをフラッシュ（keepalive fetchで確実に送信）
 function _flushWithKeepalive(){
+  try{JR.publishKeepalive();}catch(e){} // alc46: 変えた箇所の控え（小さい）を確実に送る
   if(DB._dirtyKeys.size>0&&DB.configured()){
     for(const k of DB._dirtyKeys){
+      if(JR.on&&JR.MERGE.indexOf(k)>=0)continue; // alc46: 統合が必要なキーは手元のコピーで丸ごと上書きしない（内容は控えで送信済み。塊は次回の再送で届ける）
       const raw=localStorage.getItem(LSK(k));if(!raw)continue;
       try{
         const v=JSON.parse(raw);
