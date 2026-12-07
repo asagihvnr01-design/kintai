@@ -564,7 +564,7 @@ html[data-bigtext="1"] body{zoom:1.15}
   <div class="auth-card">
     <div class="auth-logo">📋</div>
     <div class="auth-title">勤怠・訪問管理</div>
-    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.12.02-alc46 (端末をまたいだ同期の根本修正: 別の端末での出勤・退勤を引き継ぐ（打刻カードを同期後に更新・二重打刻を防止・退勤は保存できたときだけ完了表示）／各端末が「変えた箇所の控え」を自分専用の行へ送り、どの端末からでも反映・復元（古い手元のコピーで丸ごと上書きしない・送信前に必ず最新と統合）／酒気確認: 記録を写真送信より先に作成・人の確認は自動承認に負けない・自動承認は最新を取り込めた直後だけ／有給・残業の承認、変更ログも同じ仕組みで保護／開いたままの端末にも約1分ごとに他の端末の変更を反映。alc45: 退勤時刻のダイヤルに「🕔 定時（所定終業）にセット」ボタン。alc44: 自家用車の書類：任意保険は「確認日」から「満了日」に変更／本人の「今日」画面に満了14日前（保険）・30日前（車検）からお知らせ、更新後に新しい満了日を入力して申請→管理者・役員が保険証券・車検証のコピーを確認して承認（承認待ちの間は書類提出の案内・却下は理由付きで再申請）／満了日を過ぎて未申請のまま出勤するときは確認画面（打刻は可能）／従業員管理・店舗サマリー・締めチェックの警告も満了日ベース（直接変更は履歴に残る）／新キー ka_vehicle_req。alc43: 店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
+    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:2px">v2026.12.07-alc47 (勤怠修正で残業が31分以上になったときの残業申請: 保存直後に申請フォームを開く／過去日（当月・前月）の未申請も「今日」画面から申請できる。alc46: 端末をまたいだ同期の根本修正: 別の端末での出勤・退勤を引き継ぐ（打刻カードを同期後に更新・二重打刻を防止・退勤は保存できたときだけ完了表示）／各端末が「変えた箇所の控え」を自分専用の行へ送り、どの端末からでも反映・復元（古い手元のコピーで丸ごと上書きしない・送信前に必ず最新と統合）／酒気確認: 記録を写真送信より先に作成・人の確認は自動承認に負けない・自動承認は最新を取り込めた直後だけ／有給・残業の承認、変更ログも同じ仕組みで保護／開いたままの端末にも約1分ごとに他の端末の変更を反映。alc45: 退勤時刻のダイヤルに「🕔 定時（所定終業）にセット」ボタン。alc44: 自家用車の書類：任意保険は「確認日」から「満了日」に変更／本人の「今日」画面に満了14日前（保険）・30日前（車検）からお知らせ、更新後に新しい満了日を入力して申請→管理者・役員が保険証券・車検証のコピーを確認して承認（承認待ちの間は書類提出の案内・却下は理由付きで再申請）／満了日を過ぎて未申請のまま出勤するときは確認画面（打刻は可能）／従業員管理・店舗サマリー・締めチェックの警告も満了日ベース（直接変更は履歴に残る）／新キー ka_vehicle_req。alc43: 店舗サマリーの従業員カードに自家用車の給油状況（未給油・給油済み・枠・バー・超過）／時間休は「時間数＝取得する長さ、取得時間（例：8：30～9：30）は備考」に文言を統一／有給の重複申請ガードを「同じ日・種別・時間数・備考が全く同じ」ときだけに緩和（同じ日に別の時間休を申請できる。備考に取得時間を書く運用）／CSVの「給油金額(円)」列を削除・締めチェックの金額表示も撤去／自家用車の給油枠カード: 今日画面に「会社カードで給油できる量（未給油のストック）」を大きく表示・給油済み／未給油／超過のバー・次回の指定量（0.1L切り捨て）・給油の記録で給油後の未給油を試算し超過は確認してから記録・金額の入力は撤去し給油量（L）だけを管理・累計は月をまたいで繰越／CSVで同じ日の複数の有給（半日休＋時間休など）が1件しか出なかった不具合を修正（全件を「＋」でつなぎ時間は合計）／有給を就業規則どおりに毎年自動で付与（正社員・有期契約は入社日から15〜20日・パート等は入社6か月後の月の1日から週の日数ごとの日数・時間休は年5日分の枠）／残数は取得日に使える付与の古い順に消化し2年で失効／有給管理を職員ごとにまとめ（勤続○年○ヵ月目＝キャリアアップ助成金の数え方・残数・次回の付与・付与の履歴・取得記録）、承認待ちは申請があるときだけ一番上に／付与の個別調整（0日も可）／有給設定に入社日・雇用区分・週の所定労働日数など／役員トップに「承認待ち（店舗別）」: 残業・早出・有給をその場で承認／却下（押した瞬間に最新を確認・通信できないときは処理しない・表示後に内容が変わった申請は出し直し・店舗ごとの残業一括承認・未申請の参考表示・締めチェックへ移動）／有給は残数不足なら承認できない・申請中を含めて不足する申請は申請者に警告／ロック中の月は残業の承認・却下を不可に／同期: 送信中の変更（承認など）を古いサーバー値で巻き戻さない（続けて承認・自動再送・同期が重なったときの競合を修正）／酒気確認: 複数の確認者で「確認済みが未確認のまま残る／巻き戻る」を修正（同期後の全画面再描画・確認済みは同じ改訂番号の未確認に負けない・写真再送で確認済みを戻さない・判定前に最新確認＋「既に判定済み」案内・送信後の再検証で収束）／管理者・スタッフの確認者も「今日」画面で判定可／🔄最新を取得ボタン／変更番号 ka_alc_ver で軽量取り込み／ライト表示でカード内ボタンが見えない不具合／残業(分)の保存値に承認済み早出を反映（退勤・勤怠修正で一本化）／承認済みの日の時刻修正は再承認待ちに／早出承認で31分超なら残業申請を自動作成／自動退勤で出勤が終業より遅い日は勤務0・残業0／店舗サマリー当日チップの「undefined」／出勤日は休日利用を拒否／締めチェック・承認の対象店舗を酒気確認と統一／早出理由の持ち越し防止／「時刻に戻る」で写真を保持／まとめ画面の送信中表示／役員は残業・早出の申請と集計の対象外／ダイヤルは時計と同じ桁の繰り上げ・繰り下げ／休日利用は使用開始・終了の2点ODOで10km以上なら本人に給油を促す／自家用車の業務利用（車両プロファイル・帰宅ODOで業務走行・会社負担の給油枠と会社カード給油の突合・締めチェックとCSV）／新打刻: 出退勤をダイヤル式で確定／前残業は廃止し残業は後残業のみ／退勤後に本日の勤務時間を確認・修正／残業31分以上はジャンル選択＋理由で申請→管理者承認／CSVに残業承認状態と有給サマリー／各フローに戻る導線／iPhone・iPadのヘッダー修正／今日のステータスカード／締めチェック画面と残業一括承認／ライト・ダーク自動と文字サイズ／今月の残業累計と36協定警告／管理者タブを3グループに整理／通信状態の表示と自動再送・写真再送／読込時のデータ整合性チェック／未送信キーの残骸(null)を無害化／36協定の年度累計360時間（起算月は設定可・既定11月）／勤務時間設定時に法定休憩の過不足を警告／早出は承認した日のみ残業に加算／残業・早出の申請は送信前に必須入力（出勤ダイヤル直後の早出理由／まとめ画面の残業ジャンル・理由）／退勤は全員「まとめ」で確認してから送信／退勤忘れの翌日に本人へお知らせ／始業5分超前の打刻はルール提示ポップアップ／本日のまとめで出勤時刻もダイヤルで修正可／スタッフ設定の勤務時間カードを廃止)</div>
     <div class="auth-sub">メールアドレス（管理者/役員）またはユーザー名（スタッフ）とパスワードでログイン</div>
     <div class="fr"><label class="fl">メールアドレス / ユーザー名</label><input class="fi" id="li-user" autocomplete="username" placeholder="例: admin@gmail.com またはユーザー名"></div>
     <div class="fr"><label class="fl">パスワード</label><input class="fi" type="password" id="li-pass" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
@@ -1318,7 +1318,7 @@ html[data-bigtext="1"] body{zoom:1.15}
     <label class="fl">具体的な残業理由（必須）</label>
     <textarea class="fi" id="otCommentInput" rows="3" placeholder="例：月末の報告書を3件作成したため" style="width:100%;resize:vertical;font-family:var(--fn);font-size:14px"></textarea>
     <button class="sbv" style="margin-top:12px" onclick="otApplySubmit()">この内容で申請する</button>
-    <button class="sbv" onclick="otApplyBack()" style="background:var(--sf2);border:1px solid var(--bd);color:var(--dim);margin-top:8px">← 戻る</button>
+    <button class="sbv" id="otApplyBackBtn" onclick="otApplyBack()" style="background:var(--sf2);border:1px solid var(--bd);color:var(--dim);margin-top:8px">← 戻る</button>
     <div style="font-size:11px;color:var(--dim);margin-top:9px;line-height:1.7">※ 管理者の承認をもって残業時間として集計されます。</div>
   </div>
 </div>
@@ -1540,7 +1540,7 @@ html[data-bigtext="1"] body{zoom:1.15}
 // SUPABASE AUTH
 // ═══════════════════════════════════
 // ★アプリのビルド番号（デプロイのたびに +1 する）。端末が古いキャッシュ版のまま使い続けるのを防ぐ自動更新に使用。
-const APP_BUILD=46;
+const APP_BUILD=47;
 (function autoUpdate(){
   try{
     if(sessionStorage.getItem('au_done'))return; // 1セッション1回のみ（無限リロード防止）
@@ -4707,6 +4707,8 @@ function saveEdit(i){
   const _notes=_resetApprovalsAfterEdit(r,empId,_ciChanged,_coChanged); // alc37: 残業(分)は recOT に1本化＋承認状態の整理
   if(_notes.length)ch.push('【'+_notes.join('・')+'】');
   S.set('ka_records',records);addALog('edit',r.date,ch.join(' ／ '));showToast('✅ 記録を修正しました'+(_notes.length?'（'+_notes.join('・')+'）':''));renderEditList();
+  try{_otApplyAfterEdit(empId,r.date,_ciChanged||_coChanged);}catch(e){console.warn('ot apply after edit',e);} // alc47
+  try{refreshStampCard();}catch(e){} // alc47: 当日の記録を直したら、打刻カードと今日のステータスの時刻も記録に合わせる
   try{updateCloseBadge();renderTodayStatus();}catch(e){}
 }
 function addALog(type,date,msg){
@@ -6697,6 +6699,12 @@ function dayCfmLater(){
 }
 function otApplyBack(){
   document.getElementById('otApplyModal').classList.remove('open');
+  if(_otApplyFrom){ // alc47
+    _otApplyFrom=null;
+    showToast('⚠ 残業は未申請のままです。「今日」画面の「申請する」からいつでも申請できます');
+    try{renderTodayStatus();}catch(e){}
+    return;
+  }
   if(_dayCfm.empId)openDayConfirm(_dayCfm.empId,_dayCfm.date);
 }
 // 「今日」画面: 本日の残業状況と申請導線（日次確認を閉じた後や却下後の再申請にも使う）
@@ -6962,6 +6970,7 @@ function renderTodayStatus(){
         :'<span style="color:var(--yw)">未申請（申請して承認されると残業に加算されます）</span>'+ebtn);
     }
   }
+  let _pastOt='';try{_pastOt=_otPastHtml(id);}catch(e){console.warn('ot past list',e);} // alc47: 過去日の「残業の申請がまだ」
   const html=`<div class="ct">📌 今日のステータス</div>
     <div style="font-size:14px;font-weight:700;color:${nextCol};line-height:1.6">${next}</div>
     <div style="font-size:12px;color:var(--dim);margin-top:6px;line-height:1.9">
@@ -6970,6 +6979,7 @@ function renderTodayStatus(){
       ${isExecId(id)?'<br><span style="color:var(--dim)">👔 役員のため残業・早出の集計はありません</span>':`<br>📅 今月の残業累計：${monthOTBadge(id,thisMonth())}<span style="color:var(--dim)">（上限 45時間）</span>
       <br>🗓 今年度の残業累計：${yearOTBadge(id,thisMonth())}<span style="color:var(--dim)">（上限 360時間／${esc(otYearLabel(thisMonth()))}）</span>`}
     </div>
+    ${_pastOt}
     <div class="syncpill" style="margin-top:8px;font-size:11px;padding:4px 8px;border-radius:8px;line-height:1.5"></div>`;
   ['todayStatusEmp','todayStatusAdm','todayStatusExec'].forEach(function(x){const e=document.getElementById(x);if(e){e.innerHTML=html;e.style.display='';}});
   try{renderDisplayPrefs();}catch(e){}
@@ -6982,11 +6992,53 @@ function renderTodayStatus(){
 }
 
 /* ── 残業申請（31分以上） ── */
-function openOtApply(empId,date){
+/* ── alc47: 勤怠修正で残業が31分以上になったとき・過去日の未申請の残業申請 ──
+   これまで申請ボタンは「今日」画面の当日の記録にしか無く、勤怠修正で退勤時刻を延ばして31分以上になっても申請フォームが出なかった
+   （未申請のまま日付が変わると本人は申請できず、支給残業が0分になっていた）。
+   ・勤怠修正の保存直後に、申請がまだ（未申請・却下）ならその場で申請フォームを開く（当日・過去日とも）
+   ・「今日」画面に、過去日（当月・前月）の「31分以上で申請がまだ」の日と申請ボタンを出す
+   保存する項目は従来と同じ（otStatus・otGenres・otComment）。 */
+let _otApplyFrom=null; // どこから開いたか: 'edit'＝勤怠修正の保存直後／'list'＝過去日の一覧／null＝当日の流れ（戻る＝日次確認へ）
+// 残業の申請がまだ必要か（31分以上・退勤済み・未申請または却下。役員は対象外）
+function _otNeedsApply(r,empId){
+  if(!r||!r.checkin||!r.checkout||isExecId(empId))return false;
+  const ot=(r.overtimeMinutes!=null)?r.overtimeMinutes:recOT(r,empId);
+  if(ot<=OT_THRESHOLD)return false;
+  const st=r.otStatus||'none';
+  return st==='none'||st==='rejected';
+}
+// 勤怠修正の保存直後: 申請がまだなら申請フォームを開く（却下済みは時刻を変えたときだけ。月がロックされていれば開かない）
+function _otApplyAfterEdit(empId,date,timeChanged){
+  const r=(records[empId]||[]).find(x=>x.date===date);
+  if(!_otNeedsApply(r,empId))return false;
+  if(r.otStatus==='rejected'&&!timeChanged)return false;
+  if(isMonthLocked(String(date).slice(0,7),empId))return false;
+  openOtApply(empId,date,'edit');
+  return true;
+}
+// 過去日（当月・前月）の「残業31分以上で申請がまだ」の日（運用開始日以降・ロックされていない月）。古い順
+function otPastUnapplied(empId){
+  const id=empId||session?.id;if(!id||isExecId(id))return [];
+  const t=todayKey();let y=+t.slice(0,4),m=+t.slice(5,7)-1;if(m<1){m=12;y--;}
+  const from=y+'-'+String(m).padStart(2,'0')+'-01';
+  return (records[id]||[]).filter(r=>r&&r.date&&r.date<t&&r.date>=from&&r.date>=APPR_SINCE&&_otNeedsApply(r,id)&&!isMonthLocked(r.date.slice(0,7),id)).sort((a,b)=>a.date<b.date?-1:1);
+}
+function _otPastHtml(id){
+  const list=otPastUnapplied(id);if(!list.length)return '';
+  return `<div class="otpast" style="margin-top:8px;padding:8px 10px;background:rgba(247,211,79,.1);border:1px solid var(--yw);border-radius:8px;font-size:12px;line-height:1.8">
+    <b style="color:var(--yw)">📝 残業の申請が済んでいない日があります（${list.length}件）</b>
+    <div style="color:var(--dim);font-size:11px;line-height:1.6">31分以上の残業は、申請して承認されると残業代の対象になります（未申請のままでは対象になりません）。</div>`
+    +list.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bd)"><span>${esc(_jpDate(r.date))}　残業 <b style="font-family:var(--mo)">${toHHMM(r.overtimeMinutes||0)}</b>　${r.otStatus==='rejected'?'<span style="color:var(--rd)">❌ 却下</span>':'<span style="color:var(--yw)">未申請</span>'}</span><button class="mb mb-b" style="flex-shrink:0" onclick="openOtApply('${esc(id)}','${esc(r.date)}','list')">${r.otStatus==='rejected'?'再申請する':'申請する'}</button></div>`).join('')
+    +'</div>';
+}
+function openOtApply(empId,date,from){
   const r=(records[empId]||[]).find(x=>x.date===date);if(!r)return;
   _dayCfm={empId:empId,date:date};
+  _otApplyFrom=from||null;
   const ot=recOT(r,empId);
-  document.getElementById('otApplySub').innerHTML=`本日の残業は <b style="color:var(--yw)">${toHHMM(ot)}</b> です（31分以上のため申請が必要）。`;
+  const _day=(date===todayKey())?'本日':'<b>'+esc(_jpDate(date))+'</b> ';
+  document.getElementById('otApplySub').innerHTML=(from==='edit'?`修正により、${_day}の残業が <b style="color:var(--yw)">${toHHMM(ot)}</b> になりました`:`${_day}の残業は <b style="color:var(--yw)">${toHHMM(ot)}</b> です`)+'（31分以上のため申請が必要）。'+(r.otStatus==='rejected'?'<br><span style="color:var(--rd)">前回の申請は却下されています。内容を見直して再申請してください。</span>':'');
+  const _bb=document.getElementById('otApplyBackBtn');if(_bb)_bb.textContent=_otApplyFrom?'あとで申請する':'← 戻る';
   const sel=Array.isArray(r.otGenres)?r.otGenres:[];
   document.getElementById('otGenreWrap').innerHTML=OT_GENRES.map(function(g,i){
     const on=sel.indexOf(g)>=0;
@@ -7120,12 +7172,17 @@ function otApplySubmit(){
   const cm=(document.getElementById('otCommentInput').value||'').trim();
   if(!gs.length){showToast('⚠ 業務ジャンルを1つ以上選択してください');return;}
   if(!cm){showToast('⚠ 具体的な残業理由を入力してください');return;}
+  // alc47: 過去日も申請できるようになったため、月のロックと承認済み（別の端末で先に処理された）を確かめる
+  if(isMonthLocked(String(date).slice(0,7),empId)){showToast('🔒 この月はロックされています（申請できません）');return;}
+  if(r.otStatus==='approved'){document.getElementById('otApplyModal').classList.remove('open');_otApplyFrom=null;showToast('ℹ この残業は既に承認済みです');try{renderOtStatusSelf();}catch(e){}return;}
   r.otGenres=gs;r.otComment=cm;r.otStatus='pending';
   S.set('ka_records',records);
   document.getElementById('otApplyModal').classList.remove('open');
   showToast('✅ 残業申請を送信しました（管理者の承認待ち）');
+  const _from=_otApplyFrom;_otApplyFrom=null;
   try{updateOtBadge();}catch(e){}
   try{renderOtStatusSelf();}catch(e){}
+  if(_from==='edit'){try{if(document.getElementById('editList'))renderEditList();}catch(e){}try{if(document.getElementById('aEditList'))renderEditListA();}catch(e){}}
 }
 // 集計対象の残業（31分以上は承認済みのみ計上）
 /* 支給残業（給与計算用／2026-09-29 方針確定）。
@@ -7239,7 +7296,7 @@ function renderCloseCheck(){
   let h='';
   if(d.otPend.length){const _okN=d.otPend.filter(x=>!isMonthLocked(String(x.r.date||'').slice(0,7),x.id)).length,_lkN=d.otPend.length-_okN; // alc38: ロック中は一括承認の件数に含めない
     h+=`<div class="card"><div class="ct">⏰ 残業 承認待ち（${d.otPend.length}件）</div>${_okN?`<button class="sbv" style="margin-bottom:10px" onclick="otApproveAll('${month}')">✅ すべて承認する（${_okN}件）</button>`:''}${_lkN?`<div style="font-size:11px;color:var(--yw);margin-bottom:8px">🔒 ロック中の ${_lkN}件は承認・却下できません（ロックを解除してから処理してください）</div>`:''}`+d.otPend.map(x=>_otRowHtml(x.id,x.r,d.nameById)).join('')+'</div>';}
-  if(d.otUnapplied.length){h+=`<div class="card"><div class="ct">📝 残業31分以上で未申請（${d.otUnapplied.length}件）</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.7">本人に「今日」画面から申請するよう依頼してください。<b style="color:var(--rd)">未申請のままでは残業代の支給対象になりません</b>（31分以上は申請して承認されたものだけが支給残業になります）。</div>`+d.otUnapplied.map(x=>`<div class="pend-req"><div class="pend-top"><div class="pend-name">${esc(d.nameById[x.id]||'')}</div><div style="font-family:var(--mo);color:var(--ac2);font-weight:700">${toHHMM(x.r.overtimeMinutes||0)}</div></div><div class="pend-info">${esc(x.r.date)}　${esc(x.r.checkin||'')}〜${esc(x.r.checkout||'')}</div></div>`).join('')+'</div>';}
+  if(d.otUnapplied.length){h+=`<div class="card"><div class="ct">📝 残業31分以上で未申請（${d.otUnapplied.length}件）</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.7">本人の「今日」画面に申請ボタンが出ます（当日分と、当月・前月の過去日）。本人に申請を依頼してください。<b style="color:var(--rd)">未申請のままでは残業代の支給対象になりません</b>（31分以上は申請して承認されたものだけが支給残業になります）。</div>`+d.otUnapplied.map(x=>`<div class="pend-req"><div class="pend-top"><div class="pend-name">${esc(d.nameById[x.id]||'')}</div><div style="font-family:var(--mo);color:var(--ac2);font-weight:700">${toHHMM(x.r.overtimeMinutes||0)}</div></div><div class="pend-info">${esc(x.r.date)}　${esc(x.r.checkin||'')}〜${esc(x.r.checkout||'')}</div></div>`).join('')+'</div>';}
   if(d.alcPend.length){h+=`<div class="card"><div class="ct">🍃 酒気確認 未確認（${d.alcPend.length}件）</div><button class="sbv" onclick="showAdminPgById('alc')">酒気確認タブで確認する</button></div>`;}
   if(d.autoCo.length){h+=`<div class="card"><div class="ct">⏰ 打刻忘れ（自動退勤）未確認（${d.autoCo.length}件）</div>${_forgotListHtml(d.ids,month)}</div>`;}
   if(d.early.length){h+=`<div class="card"><div class="ct">🌅 早出あり（未処理 ${d.early.length}件）</div><div style="font-size:11px;color:var(--dim);margin-bottom:8px;line-height:1.7">所定始業より前に出勤した記録です。早出は原則禁止で事前申請が必要なため、<b>事前に申請・許可した早出のみ「承認」</b>してください。承認すると始業前の時間が残業に加算されます。許可していない場合は「対象外」にしてください（残業には加算されません）。</div>${d.early.map(x=>_earlyRowHtml(x,d.nameById)).join('')}</div>`;}
@@ -7477,7 +7534,7 @@ function _apprLeaveRowHtml(q,nameById){
 function _apprUnappliedHtml(list,nameById){
   if(!list.length)return '';
   return `<details style="margin-top:10px"><summary style="cursor:pointer;padding:7px 10px;background:var(--sf2);border-radius:8px;font-size:12px;font-weight:700;list-style:none;color:var(--dim)">📝 残業31分以上で未申請（参考・${list.length}件）</summary>
-    <div style="font-size:11px;color:var(--dim);line-height:1.7;margin:6px 2px">未申請のままでは残業代の支給対象になりません（承認待ちの件数には含めていません）。当日分は本人が「今日」画面から申請できます。過去日は本人に理由を確認し、必要に応じて勤怠修正で対応してください。</div>
+    <div style="font-size:11px;color:var(--dim);line-height:1.7;margin:6px 2px">未申請のままでは残業代の支給対象になりません（承認待ちの件数には含めていません）。本人の「今日」画面に申請ボタンが出ます（当日分と、当月・前月の過去日。月がロックされている場合を除く）。本人に申請を依頼してください。</div>
     ${list.map(x=>{try{return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 4px;border-bottom:1px solid var(--bd)"><span>👤 ${esc(nameById[x.id]||'')}　${esc(x.r.date)}　${esc(x.r.checkin||'')}〜${esc(x.r.checkout||'')}</span><b style="font-family:var(--mo);color:var(--ac2);flex-shrink:0">${toHHMM(x.r.overtimeMinutes||0)}</b></div>`;}catch(e){return '';}}).join('')}
   </details>`;
 }
@@ -8653,6 +8710,8 @@ function saveEditA(i){
   const _notesA=_resetApprovalsAfterEdit(r,empId,_ciChangedA,_coChangedA); // alc37: 残業(分)は recOT に1本化＋承認状態の整理
   if(_notesA.length)ch.push('【'+_notesA.join('・')+'】');
   S.set('ka_records',records);addALog('edit',r.date,ch.join(' ／ '));showToast('✅ 記録を修正しました'+(_notesA.length?'（'+_notesA.join('・')+'）':''));renderEditListA();
+  try{_otApplyAfterEdit(empId,r.date,_ciChangedA||_coChangedA);}catch(e){console.warn('ot apply after edit',e);} // alc47
+  try{refreshStampCard();renderTodayStatus();}catch(e){} // alc47: 当日の記録を直したら、打刻カードと今日のステータスの時刻も記録に合わせる
   try{updateCloseBadge();renderTodayStatus();}catch(e){}
 }
 function renderAuditLogA(){
